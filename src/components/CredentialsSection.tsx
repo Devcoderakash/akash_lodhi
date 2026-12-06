@@ -1,0 +1,270 @@
+import { useCallback, useState } from 'react';
+import { motion, useReducedMotion } from 'framer-motion';
+import { ArrowUpRight } from 'lucide-react';
+import { EASE } from '../config/motion.config';
+import {
+  CERTIFICATION_CATEGORIES,
+  PORTFOLIO_CONTENT,
+  type CertificationCategory,
+  type CertificationItem,
+} from '../data/portfolio';
+import { CertificationMark } from './CertificationArt';
+import { CertificationModal } from './CertificationModal';
+import { Reveal, SectionHeader } from './SectionPrimitives';
+
+type FilterValue = 'All' | CertificationCategory;
+
+const CERTIFICATIONS = PORTFOLIO_CONTENT.certifications;
+
+const FILTER_OPTIONS: FilterValue[] = ['All', ...CERTIFICATION_CATEGORIES];
+
+const FILTER_COUNTS = FILTER_OPTIONS.reduce<Record<FilterValue, number>>(
+  (counts, filter) => {
+    counts[filter] =
+      filter === 'All'
+        ? CERTIFICATIONS.length
+        : CERTIFICATIONS.filter((certificate) => certificate.category === filter).length;
+    return counts;
+  },
+  { All: 0, AI: 0, Programming: 0, Cloud: 0, Tools: 0 },
+);
+
+const LINKEDIN_PROFILE_URL =
+  PORTFOLIO_CONTENT.contact.links.find((link) => link.label === 'LinkedIn')?.href ??
+  'https://www.linkedin.com/in/-akash-lodhi/';
+
+const LINKEDIN_STATS = [
+  { value: '9', label: 'Licenses & certifications' },
+  { value: '28', label: 'Skills' },
+  { value: 'Projects', label: 'Case studies', compact: true },
+  { value: 'Featured', label: 'Profile highlights', compact: true },
+];
+
+function CertificationCard({
+  certificate,
+  onOpen,
+}: {
+  certificate: CertificationItem;
+  onOpen: () => void;
+}) {
+  const visibleSkills = certificate.skills.slice(0, 3);
+  const extraSkillCount = certificate.skills.length - visibleSkills.length;
+
+  return (
+    <motion.button
+      type="button"
+      onClick={onOpen}
+      aria-haspopup="dialog"
+      aria-label={`${certificate.title} — ${certificate.issuer}. Open certificate details.`}
+      variants={{
+        hidden: { opacity: 0, y: 12 },
+        show: { opacity: 1, y: 0, transition: { duration: 0.45, ease: EASE } },
+      }}
+      className="credential-card group flex h-full flex-col rounded-[20px] border border-border bg-background p-4 text-left"
+    >
+      <span className="flex items-start justify-between gap-3">
+        <CertificationMark certificate={certificate} />
+        <span
+          aria-hidden="true"
+          className="credential-arrow inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-border text-muted"
+        >
+          <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.8} />
+        </span>
+      </span>
+
+      <span className="label mt-3">{certificate.category}</span>
+
+      <span className="mt-1.5 line-clamp-2 block text-[16px] font-medium leading-[1.3] tracking-[-0.02em] sm:text-[17px]">
+        {certificate.title}
+      </span>
+
+      <span className="mt-1.5 line-clamp-2 block text-[13px] leading-[1.55] text-muted">
+        {certificate.description}
+      </span>
+
+      <span className="mt-3 flex flex-wrap gap-1.5">
+        {visibleSkills.map((skill) => (
+          <span
+            key={skill}
+            className="rounded-full border border-border bg-muted-surface px-2 py-0.5 text-[10px] font-medium leading-[1.4] text-muted"
+          >
+            {skill}
+          </span>
+        ))}
+        {extraSkillCount > 0 ? (
+          <span className="rounded-full border border-transparent px-1 py-0.5 font-mono text-[9.5px] leading-[1.4] text-muted">
+            +{extraSkillCount}
+          </span>
+        ) : null}
+      </span>
+
+      <span className="mt-auto pt-3">
+        <span className="flex items-end justify-between gap-3 border-t border-border pt-3">
+          <span className="min-w-0">
+            <span className="block truncate text-[12px] font-medium">{certificate.issuer}</span>
+            <span className="label mt-1 block">{certificate.issuedAt}</span>
+          </span>
+          <span className="shrink-0 font-mono text-[9.5px] uppercase tracking-[0.08em] text-muted transition-colors duration-300 group-hover:text-foreground">
+            Details
+          </span>
+        </span>
+      </span>
+    </motion.button>
+  );
+}
+
+export function CredentialsSection() {
+  const [activeFilter, setActiveFilter] = useState<FilterValue>('All');
+  const [selectedCertificate, setSelectedCertificate] = useState<CertificationItem | null>(null);
+  const reduceMotion = useReducedMotion();
+
+  const closeModal = useCallback(() => setSelectedCertificate(null), []);
+
+  const visibleCertifications =
+    activeFilter === 'All'
+      ? CERTIFICATIONS
+      : CERTIFICATIONS.filter((certificate) => certificate.category === activeFilter);
+
+  return (
+    <section
+      id="credentials"
+      className="border-t border-border bg-background py-24 md:py-32"
+      aria-labelledby="credentials-heading"
+    >
+      <div className="mx-auto max-w-[1280px] px-6 md:px-14">
+        <Reveal>
+          <SectionHeader
+            index="05"
+            label="Credentials"
+            title="Verified, not just listed."
+            description={`All ${CERTIFICATIONS.length} verified Credly badges, organised by discipline. Filter the gallery, then open any card for the skills, issuer and official verification link.`}
+            titleId="credentials-heading"
+          />
+        </Reveal>
+
+        <Reveal delay={0.05} className="mt-10">
+          <div className="flex flex-col gap-4 border-t border-border pt-5 lg:flex-row lg:items-center lg:justify-between">
+            <div
+              className="flex flex-wrap gap-2"
+              role="group"
+              aria-label="Filter certifications by category"
+            >
+              {FILTER_OPTIONS.map((filter) => {
+                const active = activeFilter === filter;
+                return (
+                  <button
+                    key={filter}
+                    type="button"
+                    onClick={() => setActiveFilter(filter)}
+                    aria-pressed={active}
+                    aria-label={`${filter}: ${FILTER_COUNTS[filter]} ${
+                      FILTER_COUNTS[filter] === 1 ? 'certificate' : 'certificates'
+                    }`}
+                    className={`credential-filter min-h-11 rounded-full border px-3.5 py-2 font-mono text-[10px] uppercase tracking-[0.06em] ${
+                      active
+                        ? 'border-accent bg-accent text-foreground'
+                        : 'border-border text-muted hover:border-accent-text hover:text-accent-text'
+                    }`}
+                  >
+                    {filter}
+                    <span className={`ml-1.5 ${active ? 'text-foreground/55' : 'text-muted/70'}`}>
+                      {FILTER_COUNTS[filter]}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+
+            <p className="label">{visibleCertifications.length} shown · verified on Credly</p>
+          </div>
+        </Reveal>
+
+        <p className="sr-only" aria-live="polite">
+          Showing {visibleCertifications.length}{' '}
+          {activeFilter === 'All' ? '' : `${activeFilter} `}
+          {visibleCertifications.length === 1 ? 'certificate' : 'certificates'}.
+        </p>
+
+        <motion.div
+          key={activeFilter}
+          initial="hidden"
+          animate="show"
+          variants={{
+            hidden: {},
+            show: {
+              transition: { staggerChildren: reduceMotion ? 0 : 0.035 },
+            },
+          }}
+          className="mt-8 grid gap-3.5 sm:grid-cols-2"
+        >
+          {visibleCertifications.map((certificate) => (
+            <CertificationCard
+              key={certificate.id}
+              certificate={certificate}
+              onOpen={() => setSelectedCertificate(certificate)}
+            />
+          ))}
+        </motion.div>
+
+        <Reveal delay={0.05} className="mt-12">
+          <div className="rounded-[20px] border border-border bg-muted-surface/50 p-6 md:p-8">
+            <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+              <div className="max-w-xl">
+                <p className="label">LinkedIn / Profile snapshot</p>
+                <h3 className="mt-3 text-[clamp(1.4rem,2.4vw,1.9rem)] font-medium leading-tight tracking-[-0.03em]">
+                  The professional version of the same story.
+                </h3>
+                <p className="mt-2 text-[15px] leading-relaxed text-muted">
+                  Licenses &amp; certifications, skills, projects and featured work also live on
+                  LinkedIn.
+                </p>
+              </div>
+
+              <a
+                href={LINKEDIN_PROFILE_URL}
+                target="_blank"
+                rel="noreferrer"
+                className="btn-outline w-fit"
+              >
+                View LinkedIn <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+
+            <div className="mt-8 grid grid-cols-2 gap-px overflow-hidden rounded-[14px] border border-border bg-border md:grid-cols-4">
+              {LINKEDIN_STATS.map((stat) => (
+                <div key={stat.label} className="bg-background p-4 md:p-5">
+                  <p
+                    className={`font-medium leading-none tracking-[-0.04em] ${
+                      stat.compact
+                        ? 'text-[clamp(1.1rem,2vw,1.5rem)]'
+                        : 'text-[clamp(1.5rem,2.8vw,2rem)]'
+                    }`}
+                  >
+                    {stat.value}
+                  </p>
+                  <p className="label mt-2">{stat.label}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </Reveal>
+
+        <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <p className="label">
+            {CERTIFICATIONS.length} Credly badges · 9 LinkedIn licenses &amp; certifications
+          </p>
+          <a
+            href={PORTFOLIO_CONTENT.credlyProfileUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="link-underline inline-flex min-h-11 w-fit items-center gap-1 font-mono text-[10px] uppercase tracking-[0.06em] text-muted"
+          >
+            Credly profile <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+
+      <CertificationModal certificate={selectedCertificate} onClose={closeModal} />
+    </section>
+  );
+}

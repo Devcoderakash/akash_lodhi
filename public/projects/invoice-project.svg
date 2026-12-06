@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="FURNITURE INVOICE project mark">
+  <rect width="400" height="400" fill="#f4f2ec"/>
+  <rect x="34" y="34" width="8" height="8" fill="#f2551d"/>
+  <text x="52" y="44" fill="#8a8780" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="12" letter-spacing="1.4">14 / 25</text>
+  <text x="366" y="44" text-anchor="end" fill="#8a8780" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="11" letter-spacing="1.2">SAAS</text>
+  <text x="30" y="235" fill="#111" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="172" font-weight="600" letter-spacing="-14">FI</text>
+  <line x1="34" y1="280" x2="366" y2="280" stroke="#d4d0c7" stroke-width="1"/>
+  <text x="34" y="319" fill="#4b4a46" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="13" letter-spacing="1.3">FURNITURE INVOICE</text>
+  <g transform="translate(330 302)" fill="none" stroke="#77746d" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h16v26l-4-3-4 3-4-3-4 3z"/><path d="M12 9h8M12 14h8M12 19h5"/></g>
+</svg>
