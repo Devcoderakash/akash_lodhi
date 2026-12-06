@@ -10,6 +10,7 @@ import {
   PenTool,
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
+import { withBase } from './lib/base';
 import { Navbar } from './components/Navbar';
 import { WhatsAppIcon } from './components/BrandIcons';
 import { CredentialsSection } from './components/CredentialsSection';
@@ -130,11 +131,11 @@ function HeroStudyCard() {
           <picture>
             <source
               type="image/webp"
-              srcSet="/portrait-480.webp 480w, /portrait-760.webp 760w"
+              srcSet={`${withBase('/portrait-480.webp')} 480w, ${withBase('/portrait-760.webp')} 760w`}
               sizes="(min-width: 1024px) 360px, 100vw"
             />
             <img
-              src="/portrait-760.webp"
+              src={withBase('/portrait-760.webp')}
               alt="Portrait of Akash Lodhi"
               width="760"
               height="760"
@@ -286,7 +287,7 @@ function Hero() {
                       className="h-11 w-11 overflow-hidden rounded-[10px] border border-border bg-muted-surface"
                     >
                       <img
-                        src={project.thumbnailUrl}
+                        src={withBase(project.thumbnailUrl)}
                         alt=""
                         width={44}
                         height={44}

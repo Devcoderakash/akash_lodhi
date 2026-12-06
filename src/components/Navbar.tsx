@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { withBase } from '../lib/base';
 import { Menu, X } from 'lucide-react';
 import { MochiAvatar } from './MochiAvatar';
 import { MOCHI_OPEN_EVENT } from './MochiAgent';
@@ -50,7 +51,7 @@ export function Navbar() {
           className="group inline-flex min-h-11 items-center gap-2.5 justify-self-start font-mono text-[12px] font-medium tracking-[0.02em] transition-colors duration-300 hover:text-accent-text"
         >
           <img
-            src="/portrait-480.webp"
+            src={withBase('/portrait-480.webp')}
             alt=""
             width="30"
             height="30"

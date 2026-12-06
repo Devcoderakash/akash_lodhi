@@ -16,6 +16,7 @@ import {
   Zap,
 } from 'lucide-react';
 import type { ProjectIconKind, ProjectItem } from '../data/projects';
+import { withBase } from '../lib/base';
 
 const PROJECT_ICONS: Record<ProjectIconKind, LucideIcon> = {
   warehouse: Warehouse,
@@ -50,7 +51,7 @@ export function ProjectThumbnail({ project }: { project: ProjectItem }) {
     >
       {showImage ? (
         <img
-          src={project.thumbnailUrl}
+          src={withBase(project.thumbnailUrl)}
           alt={alt}
           width={64}
           height={64}
