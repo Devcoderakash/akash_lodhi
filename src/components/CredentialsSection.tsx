@@ -128,10 +128,10 @@ export function CredentialsSection() {
   return (
     <section
       id="credentials"
-      className="border-t border-border bg-background py-24 md:py-32"
+      className="border-t border-border bg-background py-14 sm:py-20 md:py-32"
       aria-labelledby="credentials-heading"
     >
-      <div className="mx-auto max-w-[1280px] px-6 md:px-14">
+      <div className="mx-auto max-w-[1280px] px-4 sm:px-6 md:px-14">
         <Reveal>
           <SectionHeader
             index="05"
@@ -145,7 +145,7 @@ export function CredentialsSection() {
         <Reveal delay={0.05} className="mt-10">
           <div className="flex flex-col gap-4 border-t border-border pt-5 lg:flex-row lg:items-center lg:justify-between">
             <div
-              className="flex flex-wrap gap-2"
+              className="flex flex-nowrap gap-2 overflow-x-auto pb-1.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:flex-wrap sm:overflow-visible sm:pb-0"
               role="group"
               aria-label="Filter certifications by category"
             >
@@ -160,7 +160,7 @@ export function CredentialsSection() {
                     aria-label={`${filter}: ${FILTER_COUNTS[filter]} ${
                       FILTER_COUNTS[filter] === 1 ? 'certificate' : 'certificates'
                     }`}
-                    className={`credential-filter min-h-11 rounded-full border px-3.5 py-2 font-mono text-[10px] uppercase tracking-[0.06em] ${
+                    className={`credential-filter min-h-11 shrink-0 rounded-full border px-3.5 py-2 font-mono text-[10px] uppercase tracking-[0.06em] ${
                       active
                         ? 'border-accent bg-accent text-foreground'
                         : 'border-border text-muted hover:border-accent-text hover:text-accent-text'

@@ -372,7 +372,7 @@ export function MochiAgent() {
               >
                 <span
                   ref={catStageRef}
-                  className="relative flex h-[88px] w-[88px] items-center justify-center sm:h-[112px] sm:w-[112px]"
+                  className="relative flex h-[72px] w-[72px] items-center justify-center sm:h-[112px] sm:w-[112px]"
                 >
                   <MochiCat
                     className="relative h-full w-full drop-shadow-[0_12px_16px_rgba(10,10,10,0.14)]"

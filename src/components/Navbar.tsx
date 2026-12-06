@@ -44,7 +44,7 @@ export function Navbar() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-border bg-background/80 backdrop-blur-md">
-      <div className="mx-auto grid h-20 max-w-[1280px] grid-cols-[1fr_auto] items-center gap-4 px-6 md:px-14 lg:grid-cols-[auto_1fr_auto]">
+      <div className="mx-auto grid h-16 max-w-[1280px] grid-cols-[1fr_auto] items-center gap-4 px-4 sm:h-20 sm:px-6 md:px-14 lg:grid-cols-[auto_1fr_auto]">
         <a
           href="#top"
           aria-label="Akash Lodhi — back to top"
@@ -118,11 +118,11 @@ export function Navbar() {
       {menuOpen ? (
         <div
           id="mobile-menu"
-          className="absolute inset-x-0 top-full max-h-[calc(100dvh-5rem)] overflow-y-auto border-b border-border bg-background/95 shadow-[0_24px_50px_-24px_rgba(0,0,0,0.18)] backdrop-blur-md lg:hidden"
+          className="absolute inset-x-0 top-full max-h-[calc(100dvh-4rem)] overflow-y-auto border-b border-border bg-background/95 shadow-[0_24px_50px_-24px_rgba(0,0,0,0.18)] backdrop-blur-md sm:max-h-[calc(100dvh-5rem)] lg:hidden"
         >
           <nav
             aria-label="Mobile primary"
-            className="mx-auto grid max-w-[1280px] gap-x-8 px-6 py-3 md:px-14 sm:grid-cols-2"
+            className="mx-auto grid max-w-[1280px] gap-x-8 px-4 py-3 sm:px-6 md:px-14 sm:grid-cols-2"
           >
             <div className="col-span-full flex items-center justify-between gap-4 border-b border-border py-3 font-mono text-[10px] uppercase tracking-[0.08em] text-muted sm:col-span-2">
               <span className="flex items-center gap-2">

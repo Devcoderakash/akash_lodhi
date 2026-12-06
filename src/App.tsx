@@ -164,7 +164,7 @@ function HeroStudyCard() {
           </span>
         ))}
 
-        <div className="sphere-scene absolute bottom-3 right-3 flex h-[86px] w-[86px] items-center justify-center rounded-[12px] border border-white/50 bg-background/90 backdrop-blur-sm">
+        <div className="sphere-scene absolute bottom-3 right-3 flex h-[68px] w-[68px] items-center justify-center rounded-[12px] border border-white/50 bg-background/90 backdrop-blur-sm sm:h-[86px] sm:w-[86px]">
           <SphereGraphic small />
         </div>
       </div>
@@ -185,14 +185,14 @@ function Hero() {
 
   return (
     <section
-      className="relative overflow-hidden pb-24 pt-12 md:pb-32 md:pt-16"
+      className="relative overflow-hidden pb-14 pt-8 sm:pb-20 sm:pt-12 md:pb-32 md:pt-16"
       aria-labelledby="hero-title"
     >
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -right-40 top-8 h-[560px] w-[560px] rounded-full bg-accent/[0.08] blur-[110px]"
       />
-      <div className="relative mx-auto max-w-[1280px] px-6 md:px-14">
+      <div className="relative mx-auto max-w-[1280px] px-4 sm:px-6 md:px-14">
         <div className="flex flex-col gap-2 border-t border-foreground pt-4 font-mono text-[10px] uppercase tracking-[0.08em] text-muted sm:flex-row sm:items-center sm:justify-between">
           <p>
             {hero.indexLabel} / {CURRENT_YEAR}
@@ -202,7 +202,7 @@ function Hero() {
 
         <motion.h1
           id="hero-title"
-          className="mt-8 whitespace-nowrap text-[clamp(2.5rem,13vw,7rem)] font-semibold uppercase leading-[0.86] tracking-[-0.065em]"
+          className="mt-6 whitespace-nowrap text-[clamp(2.15rem,11.5vw,7rem)] font-semibold uppercase leading-[0.86] tracking-[-0.065em] sm:mt-8"
           initial={reduceMotion ? false : { opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: reduceMotion ? 0 : 0.9, ease: EASE }}
@@ -347,7 +347,7 @@ function Hero() {
           </div>
 
           <motion.div
-            className="w-full max-w-[390px] lg:col-span-4 lg:max-w-none"
+            className="mx-auto w-full max-w-[390px] lg:col-span-4 lg:mx-0 lg:max-w-none"
             initial={reduceMotion ? false : { opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{
@@ -517,8 +517,8 @@ function WorkSection() {
   })).filter((group) => group.projects.length > 0);
 
   return (
-    <section id="work" className="border-t border-border py-24 md:py-32" aria-labelledby="work-heading">
-      <div className="mx-auto max-w-[1280px] px-6 md:px-14">
+    <section id="work" className="border-t border-border py-14 sm:py-20 md:py-32" aria-labelledby="work-heading">
+      <div className="mx-auto max-w-[1280px] px-4 sm:px-6 md:px-14">
         <Reveal>
           <SectionHeader
             index="01"
@@ -531,7 +531,7 @@ function WorkSection() {
 
         <div className="mt-10 flex flex-col gap-4 border-t border-border pt-5 lg:flex-row lg:items-center lg:justify-between">
           <div
-            className="flex flex-wrap gap-2"
+            className="flex flex-nowrap gap-2 overflow-x-auto pb-1.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:flex-wrap sm:overflow-visible sm:pb-0"
             role="group"
             aria-label="Filter projects by category"
           >
@@ -544,7 +544,7 @@ function WorkSection() {
                   onClick={() => setActiveCategory(item.category)}
                   aria-pressed={active}
                   aria-controls="project-grid"
-                  className={`min-h-11 rounded-full border px-3 py-2 font-mono text-[10px] tracking-[0.03em] transition-colors duration-300 sm:text-[11px] ${
+                  className={`min-h-11 shrink-0 rounded-full border px-3 py-2 font-mono text-[10px] tracking-[0.03em] transition-colors duration-300 sm:text-[11px] ${
                     active
                       ? 'border-accent bg-accent text-foreground'
                       : 'border-border text-muted hover:border-accent-text hover:text-accent-text'
@@ -633,10 +633,10 @@ function CapabilitiesSection() {
   return (
     <section
       id="capabilities"
-      className="border-t border-border py-24 md:py-32"
+      className="border-t border-border py-14 sm:py-20 md:py-32"
       aria-labelledby="capabilities-heading"
     >
-      <div className="mx-auto max-w-[1280px] px-6 md:px-14">
+      <div className="mx-auto max-w-[1280px] px-4 sm:px-6 md:px-14">
         <Reveal>
           <SectionHeader
             index="02"
@@ -713,8 +713,8 @@ function CapabilitiesSection() {
 
 function NowSection() {
   return (
-    <section id="now" className="border-t border-border py-24 md:py-32" aria-labelledby="now-heading">
-      <div className="mx-auto max-w-[1280px] px-6 md:px-14">
+    <section id="now" className="border-t border-border py-14 sm:py-20 md:py-32" aria-labelledby="now-heading">
+      <div className="mx-auto max-w-[1280px] px-4 sm:px-6 md:px-14">
         <Reveal>
           <SectionHeader
             index="03"
@@ -730,7 +730,7 @@ function NowSection() {
             const active = item.badge !== 'Idea';
             return (
               <Reveal key={item.id} delay={index * 0.05} className="h-full">
-                <article className="card-hover flex h-full flex-col rounded-[20px] border border-border p-7 md:p-9">
+                <article className="card-hover flex h-full flex-col rounded-[20px] border border-border p-5 sm:p-7 md:p-9">
                   <div className="flex items-center justify-between gap-4">
                     <span className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.08em] text-muted">
                       {active ? (
@@ -763,10 +763,10 @@ function JourneySection() {
   return (
     <section
       id="journey"
-      className="border-t border-border py-24 md:py-32"
+      className="border-t border-border py-14 sm:py-20 md:py-32"
       aria-labelledby="journey-heading"
     >
-      <div className="mx-auto max-w-[1280px] px-6 md:px-14">
+      <div className="mx-auto max-w-[1280px] px-4 sm:px-6 md:px-14">
         <Reveal>
           <SectionHeader
             index="04"
@@ -818,14 +818,14 @@ function ContactSection() {
   };
 
   return (
-    <section id="contact" className="border-t border-border py-24 md:py-32" aria-labelledby="contact-title">
-      <div className="mx-auto max-w-[1280px] px-6 md:px-14">
-        <div className="grid gap-14 md:grid-cols-12 md:gap-8">
+    <section id="contact" className="border-t border-border py-14 sm:py-20 md:py-32" aria-labelledby="contact-title">
+      <div className="mx-auto max-w-[1280px] px-4 sm:px-6 md:px-14">
+        <div className="grid gap-10 md:grid-cols-12 md:gap-8">
           <Reveal className="md:col-span-7">
             <p className="label"><span className="text-accent-text">06</span> — Contact</p>
             <h2
               id="contact-title"
-              className="mt-6 max-w-[12ch] text-[clamp(3rem,6vw,4.5rem)] font-semibold leading-[0.98] tracking-[-0.05em]"
+              className="mt-6 max-w-[12ch] text-[clamp(2.15rem,6vw,4.5rem)] font-semibold leading-[0.98] tracking-[-0.05em]"
             >
               {PORTFOLIO_CONTENT.contact.heading}
             </h2>
@@ -958,7 +958,7 @@ function ContactSection() {
 function Footer() {
   return (
     <footer className="border-t border-foreground">
-      <div className="mx-auto max-w-[1280px] px-6 pb-8 pt-16 md:px-14 md:pt-20">
+      <div className="mx-auto max-w-[1280px] px-4 pb-24 pt-14 sm:px-6 sm:pb-8 md:px-14 md:pt-20">
         <div className="grid gap-10 md:grid-cols-3 md:gap-8">
           <div>
             <p className="text-lg font-medium tracking-[-0.02em]">Akash Lodhi</p>
@@ -1003,8 +1003,8 @@ function Footer() {
           </div>
         </div>
 
-        <div className="mt-20 overflow-hidden md:mt-28" aria-hidden="true">
-          <p className="whitespace-nowrap text-[clamp(2.6rem,16.5vw,12.5rem)] font-medium leading-[0.78] tracking-[-0.07em]">
+        <div className="mt-14 overflow-hidden sm:mt-20 md:mt-28" aria-hidden="true">
+          <p className="whitespace-nowrap text-[clamp(2.1rem,13.5vw,12.5rem)] font-medium leading-[0.78] tracking-[-0.07em]">
             Akash Lodhi<span className="text-accent">.</span>
           </p>
         </div>

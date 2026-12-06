@@ -96,9 +96,9 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
             exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 14, scale: 0.99 }}
             transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
             onClick={(event) => event.stopPropagation()}
-            className="max-h-[92vh] w-full max-w-[720px] overflow-y-auto overscroll-contain rounded-t-[24px] border border-border bg-background shadow-[0_32px_80px_-32px_rgba(0,0,0,0.4)] sm:rounded-[24px]"
+            className="max-h-[90dvh] w-full max-w-[720px] overflow-y-auto overscroll-contain rounded-t-[24px] border border-border bg-background shadow-[0_32px_80px_-32px_rgba(0,0,0,0.4)] sm:rounded-[24px]"
           >
-            <div className="p-6 sm:p-8">
+            <div className="p-5 sm:p-8">
               <div className="flex items-start justify-between gap-4">
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="inline-flex items-center rounded-full border border-border px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.08em] text-muted">
