@@ -10,9 +10,9 @@ interface MochiCatProps {
 }
 
 /**
- * Mochi's 3D-shaded cream-white cat portrait.
- * Uses multi-stop volumetric gradients, ambient occlusion shadows, and soft fur
- * tufts instead of harsh cartoon outlines so she blends natively onto the page.
+ * Mochi — a naturally proportioned, cream-white sitting kitten rendered in
+ * lightweight layered SVG. Avoids oversized cartoon eyes, thick outlines,
+ * and plastic toy proportions in favour of realistic feline anatomy.
  */
 export function MochiCat({
   className = 'h-32 w-32',
@@ -26,7 +26,7 @@ export function MochiCat({
 
   return (
     <svg
-      viewBox="0 0 140 140"
+      viewBox="0 0 140 148"
       className={`mochi-cat-art ${mood === 'curious' ? 'mochi-cat-curious' : ''} ${
         sleeping ? 'mochi-cat-sleeping' : ''
       } ${className}`}
@@ -34,341 +34,310 @@ export function MochiCat({
       focusable="false"
     >
       <defs>
-        {/* Soft 3D head fur lighting (top-left studio key light) */}
-        <radialGradient id={`${uid}-head-fur`} cx="36%" cy="26%" r="76%">
-          <stop offset="0" stopColor="#FFFFFF" />
-          <stop offset="0.38" stopColor={colors.furLight} />
-          <stop offset="0.72" stopColor={colors.fur} />
-          <stop offset="1" stopColor="#CEC0AC" />
-        </radialGradient>
-
-        {/* Volumetric torso shading */}
-        <radialGradient id={`${uid}-body-fur`} cx="40%" cy="28%" r="74%">
-          <stop offset="0" stopColor="#FFFFFF" />
+        {/* Warm studio key light from upper-left across cream-ivory fur */}
+        <radialGradient id={`${uid}-fur-head`} cx="38%" cy="28%" r="74%">
+          <stop offset="0" stopColor="#FFFDF9" />
           <stop offset="0.45" stopColor={colors.furLight} />
-          <stop offset="0.78" stopColor="#EFE7D8" />
-          <stop offset="1" stopColor="#C9BA9F" />
+          <stop offset="0.78" stopColor={colors.fur} />
+          <stop offset="1" stopColor="#CFC1AC" />
         </radialGradient>
 
-        {/* Plush chest ruff */}
-        <radialGradient id={`${uid}-chest`} cx="46%" cy="25%" r="75%">
-          <stop offset="0" stopColor="#FFFFFF" />
-          <stop offset="0.65" stopColor="#FAF5EC" />
-          <stop offset="1" stopColor="#E4D9C8" />
-        </radialGradient>
-
-        {/* Tail volumetric gradient */}
-        <linearGradient id={`${uid}-tail`} x1="98" y1="122" x2="128" y2="88" gradientUnits="userSpaceOnUse">
-          <stop offset="0" stopColor="#C6B7A2" />
-          <stop offset="0.45" stopColor={colors.fur} />
-          <stop offset="0.85" stopColor="#FFFDF9" />
-          <stop offset="1" stopColor="#E6DAC8" />
+        <linearGradient id={`${uid}-fur-body`} x1="48" y1="62" x2="96" y2="132" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stopColor="#FFFDF9" />
+          <stop offset="0.48" stopColor="#F5EFE4" />
+          <stop offset="0.82" stopColor="#E4D9C7" />
+          <stop offset="1" stopColor="#C8B9A3" />
         </linearGradient>
 
-        {/* Soft inner ear pink-beige depth */}
-        <radialGradient id={`${uid}-ear-inner`} cx="44%" cy="32%" r="74%">
-          <stop offset="0" stopColor="#EBD0CA" />
-          <stop offset="0.65" stopColor="#D7B2AB" />
-          <stop offset="1" stopColor="#B88E87" />
+        <radialGradient id={`${uid}-chest`} cx="45%" cy="22%" r="78%">
+          <stop offset="0" stopColor="#FFFFFF" />
+          <stop offset="0.6" stopColor="#FBF7EF" />
+          <stop offset="1" stopColor="#E2D6C3" />
         </radialGradient>
 
-        {/* Glossy multi-tone amber-hazel iris */}
-        <radialGradient id={`${uid}-iris`} cx="38%" cy="30%" r="76%">
-          <stop offset="0" stopColor="#D5C0A3" />
-          <stop offset="0.48" stopColor={colors.eye} />
-          <stop offset="0.86" stopColor="#5C4A3A" />
-          <stop offset="1" stopColor="#2B221B" />
+        <radialGradient id={`${uid}-haunch`} cx="35%" cy="35%" r="75%">
+          <stop offset="0" stopColor="#F9F4EA" />
+          <stop offset="0.68" stopColor="#E5DAC8" />
+          <stop offset="1" stopColor="#C7B8A2" />
         </radialGradient>
 
-        {/* 3D soft pink nose */}
-        <radialGradient id={`${uid}-nose`} cx="38%" cy="30%" r="75%">
-          <stop offset="0" stopColor="#EBB4AE" />
-          <stop offset="0.65" stopColor={colors.nose} />
-          <stop offset="1" stopColor="#A66B65" />
-        </radialGradient>
-
-        {/* Matte collar */}
-        <linearGradient id={`${uid}-collar`} x1="46" y1="71" x2="94" y2="77" gradientUnits="userSpaceOnUse">
-          <stop offset="0" stopColor="#1B1B1B" />
-          <stop offset="0.48" stopColor="#3B3B3B" />
-          <stop offset="1" stopColor="#181818" />
+        <linearGradient id={`${uid}-tail`} x1="88" y1="128" x2="128" y2="96" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stopColor="#C9BA9F" />
+          <stop offset="0.5" stopColor="#F2EADF" />
+          <stop offset="1" stopColor="#FFFDF9" />
         </linearGradient>
 
-        {/* Brushed metallic MOCHI name tag */}
-        <linearGradient id={`${uid}-tag`} x1="52" y1="79" x2="88" y2="93" gradientUnits="userSpaceOnUse">
-          <stop offset="0" stopColor="#FFFFFF" />
-          <stop offset="0.45" stopColor="#EBE6DC" />
-          <stop offset="1" stopColor="#B8B0A3" />
-        </linearGradient>
-
-        {/* Paws */}
-        <radialGradient id={`${uid}-paw`} cx="38%" cy="28%" r="78%">
-          <stop offset="0" stopColor="#FFFFFF" />
-          <stop offset="0.6" stopColor="#F6F0E6" />
-          <stop offset="1" stopColor="#CFC2AE" />
+        <radialGradient id={`${uid}-ear-inner`} cx="45%" cy="35%" r="75%">
+          <stop offset="0" stopColor="#E6C6BF" />
+          <stop offset="0.7" stopColor="#CFA7A0" />
+          <stop offset="1" stopColor="#B0867F" />
         </radialGradient>
 
-        {/* Soft ambient ground contact shadow */}
+        {/* Natural feline hazel-amber iris (proportionate, not oversized) */}
+        <radialGradient id={`${uid}-iris`} cx="42%" cy="38%" r="72%">
+          <stop offset="0" stopColor="#D6C4A5" />
+          <stop offset="0.45" stopColor="#9A8263" />
+          <stop offset="0.85" stopColor="#5E4C39" />
+          <stop offset="1" stopColor="#2C231B" />
+        </radialGradient>
+
+        <radialGradient id={`${uid}-nose`} cx="40%" cy="32%" r="72%">
+          <stop offset="0" stopColor="#E8B3AD" />
+          <stop offset="0.7" stopColor="#C98D87" />
+          <stop offset="1" stopColor="#A26862" />
+        </radialGradient>
+
+        <radialGradient id={`${uid}-paw`} cx="40%" cy="28%" r="78%">
+          <stop offset="0" stopColor="#FFFFFF" />
+          <stop offset="0.62" stopColor="#F5EFE5" />
+          <stop offset="1" stopColor="#CFC1AD" />
+        </radialGradient>
+
+        <linearGradient id={`${uid}-tag`} x1="62" y1="74" x2="78" y2="82" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stopColor="#FFFFFF" />
+          <stop offset="0.55" stopColor="#E6E1D6" />
+          <stop offset="1" stopColor="#B8B0A2" />
+        </linearGradient>
+
+        {/* Soft floor contact shadow */}
         <radialGradient id={`${uid}-shadow`} cx="50%" cy="50%" r="50%">
-          <stop offset="0" stopColor="#0A0A0A" stopOpacity="0.16" />
-          <stop offset="0.6" stopColor="#0A0A0A" stopOpacity="0.06" />
+          <stop offset="0" stopColor="#0A0A0A" stopOpacity="0.15" />
+          <stop offset="0.55" stopColor="#0A0A0A" stopOpacity="0.06" />
           <stop offset="1" stopColor="#0A0A0A" stopOpacity="0" />
         </radialGradient>
 
-        {/* Soft ambient occlusion under head */}
-        <radialGradient id={`${uid}-chin-ao`} cx="50%" cy="25%" r="70%">
-          <stop offset="0" stopColor="#7C6E5D" stopOpacity="0.24" />
-          <stop offset="1" stopColor="#7C6E5D" stopOpacity="0" />
+        {/* Chin & neck ambient occlusion */}
+        <radialGradient id={`${uid}-neck-ao`} cx="50%" cy="20%" r="75%">
+          <stop offset="0" stopColor="#7B6D5C" stopOpacity="0.22" />
+          <stop offset="1" stopColor="#7B6D5C" stopOpacity="0" />
         </radialGradient>
       </defs>
 
-      {/* Soft ground shadow */}
-      <ellipse cx="71" cy="127" rx="40" ry="7.5" fill={`url(#${uid}-shadow)`} />
+      {/* Soft contact shadow beneath sitting paws & haunches */}
+      <ellipse cx="72" cy="135" rx="34" ry="6" fill={`url(#${uid}-shadow)`} />
 
       <g className={animated && !sleeping ? 'mochi-cat-float' : undefined}>
-        {/* Plush curved tail (no heavy black outline) */}
+        {/* Graceful curved tail resting around the right haunch */}
         <g className={animated ? 'mochi-cat-tail' : undefined}>
           <path
-            d="M99 116c15 7 28 0 28-12 0-10-10-15-17-8-5 5-3 13 4 15 4 1 7-1 9-4"
+            d="M88 128c17 3 32-4 34-16 1-8-6-13-12-8-4 3-3 10 3 12 3 1 6-1 8-3"
             fill="none"
-            stroke="#C7B9A5"
-            strokeWidth="8.2"
+            stroke="#C7B9A4"
+            strokeWidth="6.4"
             strokeLinecap="round"
-            strokeLinejoin="round"
-            opacity="0.55"
+            opacity="0.45"
           />
           <path
-            d="M99 116c15 7 28 0 28-12 0-10-10-15-17-8-5 5-3 13 4 15 4 1 7-1 9-4"
+            d="M88 128c17 3 32-4 34-16 1-8-6-13-12-8-4 3-3 10 3 12 3 1 6-1 8-3"
             fill="none"
             stroke={`url(#${uid}-tail)`}
-            strokeWidth="7.2"
+            strokeWidth="5.4"
             strokeLinecap="round"
-            strokeLinejoin="round"
           />
           <path
-            d="M119 106c5-2 7-7 4-11"
+            d="M112 122c5-2 8-6 8-10"
             fill="none"
             stroke="#FFFFFF"
-            strokeWidth="1.8"
-            strokeLinecap="round"
-            opacity="0.8"
-          />
-          <path
-            d="M112 118c5-1 9-4 11-8"
-            fill="none"
-            stroke="#B9AA95"
             strokeWidth="1.2"
             strokeLinecap="round"
-            opacity="0.35"
+            opacity="0.7"
           />
         </g>
 
         <g className={animated ? 'mochi-cat-breathe' : undefined}>
-          {/* Soft 3D torso with subtle fur-edge rim */}
+          {/* Back haunch curve (gives real seated cat depth) */}
           <path
-            d="M42 119C30 115 28 97 35 82c6-13 18-21 35-21s35 8 41 21c7 15 5 33-7 37-13 4-48 4-62 0Z"
-            fill={`url(#${uid}-body-fur)`}
-            stroke="#CFC2AE"
-            strokeWidth="0.9"
-            strokeLinejoin="round"
+            d="M52 94c-11 4-15 17-12 29 2 7 9 11 18 11h24c10 0 17-4 19-11 3-12-1-25-12-29Z"
+            fill={`url(#${uid}-haunch)`}
+          />
+
+          {/* Slender seated feline torso */}
+          <path
+            d="M53 66c-6 10-9 26-7 44 1 11 4 21 9 23h30c5-2 8-12 9-23 2-18-1-34-7-44-6-6-28-6-34 0Z"
+            fill={`url(#${uid}-fur-body)`}
           />
 
           {/* Fluffy chest ruff */}
           <path
-            d="M52 76c6-5 30-5 36 0 5 9 2 22-8 28-5 3-15 3-20 0-10-6-13-19-8-28Z"
+            d="M57 67c5-3 21-3 26 0 4 9 2 22-5 28-4 3-12 3-16 0-7-6-9-19-5-28Z"
             fill={`url(#${uid}-chest)`}
           />
-          {/* Subtle chest fur tufts */}
+          {/* Fine fur texture strokes on chest & flanks */}
           <path
-            d="M62 96c2 2.5 4 4.5 5 6.5M70 98v5M78 96c-2 2.5-4 4.5-5 6.5"
+            d="M64 84c2 2.5 3.5 4.5 4.5 6.5M70 86v5M76 84c-2 2.5-3.5 4.5-4.5 6.5"
             fill="none"
             stroke="#CFC2AE"
-            strokeWidth="1"
+            strokeWidth="0.85"
             strokeLinecap="round"
-            opacity="0.45"
+            opacity="0.5"
           />
-          {/* Side fur contour tufts */}
           <path
-            d="M36 94c-2.5 3.5-2.5 7.5 0 11M104 94c2.5 3.5 2.5 7.5 0 11"
+            d="M49 98c-1.5 3-1.5 6.5 0 9.5M91 98c1.5 3 1.5 6.5 0 9.5"
             fill="none"
             stroke="#C7B9A5"
-            strokeWidth="1.2"
+            strokeWidth="0.9"
+            strokeLinecap="round"
+            opacity="0.5"
+          />
+          <path
+            d="M52 78c-2 11-2 23 1 34"
+            fill="none"
+            stroke="#FFFFFF"
+            strokeWidth="1.6"
+            strokeLinecap="round"
+            opacity="0.6"
+          />
+
+          {/* Tucked front legs & delicate paws */}
+          <path
+            d="M59 95c-1 14-1 27 0 34M81 95c1 14 1 27 0 34"
+            fill="none"
+            stroke="#D6C9B6"
+            strokeWidth="0.9"
             strokeLinecap="round"
             opacity="0.55"
           />
-          {/* Studio rim highlight along left flank */}
+          <ellipse cx="62" cy="132" rx="6.6" ry="3.8" fill={`url(#${uid}-paw)`} />
+          <ellipse cx="78" cy="132" rx="6.6" ry="3.8" fill={`url(#${uid}-paw)`} />
           <path
-            d="M41 88c3 11 8 19 16 24"
+            d="M59.5 131.5v2.2M62 131.5v2.6M64.5 131.5v2.2M75.5 131.5v2.2M78 131.5v2.6M80.5 131.5v2.2"
             fill="none"
-            stroke="#FFFFFF"
-            strokeWidth="2.5"
-            strokeLinecap="round"
-            opacity="0.65"
-          />
-
-          {/* Chin ambient occlusion shadow */}
-          <ellipse cx="70" cy="76" rx="22" ry="7" fill={`url(#${uid}-chin-ao)`} />
-
-          {/* Front paws */}
-          <ellipse
-            cx="53"
-            cy="116"
-            rx="11"
-            ry="6"
-            fill={`url(#${uid}-paw)`}
-            stroke="#CEC1AD"
-            strokeWidth="0.8"
-          />
-          <ellipse
-            cx="87"
-            cy="116"
-            rx="11"
-            ry="6"
-            fill={`url(#${uid}-paw)`}
-            stroke="#CEC1AD"
-            strokeWidth="0.8"
-          />
-          <path
-            d="M49 115.2v2.8M53 115.2v3.6M57 115.2v2.8M83 115.2v2.8M87 115.2v3.6M91 115.2v2.8"
-            fill="none"
-            stroke="#B6A894"
-            strokeWidth="0.85"
-            strokeLinecap="round"
-            opacity="0.45"
-          />
-
-          {/* Minimal matte collar */}
-          <path
-            d="M46.5 72.8c9.5 5 37.5 5 47 0"
-            fill="none"
-            stroke={`url(#${uid}-collar)`}
-            strokeWidth="4.6"
-            strokeLinecap="round"
-          />
-          <path
-            d="M50 72.2c9 3.8 31 3.8 40 0"
-            fill="none"
-            stroke="#6C6C6C"
-            strokeWidth="0.8"
-            strokeLinecap="round"
-            opacity="0.65"
-          />
-
-          {/* Tag drop shadow + metallic MOCHI name tag */}
-          <rect x="52" y="80.6" width="36" height="13.5" rx="4.5" fill="#5A4F42" opacity="0.16" />
-          <circle cx="70" cy="77.4" r="1.35" fill="none" stroke={colors.tagOutline} strokeWidth="0.8" />
-          <path d="M70 78.7v0.8" stroke={colors.tagOutline} strokeWidth="0.9" strokeLinecap="round" />
-          <rect
-            x="51"
-            y="79.2"
-            width="38"
-            height="13.5"
-            rx="4.5"
-            fill={`url(#${uid}-tag)`}
-            stroke="#A59D90"
+            stroke="#B4A692"
             strokeWidth="0.7"
+            strokeLinecap="round"
+            opacity="0.5"
           />
-          <rect x="53.5" y="80.4" width="33" height="3.2" rx="1.6" fill="#FFFFFF" opacity="0.6" />
+
+          {/* Neck ambient occlusion */}
+          <ellipse cx="70" cy="69" rx="15" ry="5.5" fill={`url(#${uid}-neck-ao)`} />
+
+          {/* Subtle thin collar & tiny MOCHI tag */}
+          <path
+            d="M55 66.5c6.5 3.6 23.5 3.6 30 0"
+            fill="none"
+            stroke="#262626"
+            strokeWidth="2.4"
+            strokeLinecap="round"
+          />
+          <path
+            d="M57 66.2c6 3 20 3 26 0"
+            fill="none"
+            stroke="#666666"
+            strokeWidth="0.55"
+            strokeLinecap="round"
+            opacity="0.6"
+          />
+          <circle cx="70" cy="69.6" r="0.9" fill="none" stroke="#9A9184" strokeWidth="0.6" />
+          <rect
+            x="61.5"
+            y="70.8"
+            width="17"
+            height="7.5"
+            rx="3.75"
+            fill={`url(#${uid}-tag)`}
+            stroke="#9C9488"
+            strokeWidth="0.55"
+          />
           <text
             x="70"
-            y="88.1"
+            y="76"
             textAnchor="middle"
             fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace"
-            fontSize="6.7"
+            fontSize="4.1"
             fontWeight="600"
-            letterSpacing="0.45"
-            fill="#1D1B19"
+            letterSpacing="0.35"
+            fill="#1E1C1A"
           >
             {name.toUpperCase()}
           </text>
 
+          {/* Head + Ears */}
           <g className="mochi-cat-head-reaction">
             <g className={animated ? 'mochi-cat-head' : undefined}>
-              {/* Left ear */}
+              {/* Left pointed kitten ear */}
               <g className={animated && !sleeping ? 'mochi-cat-ear-left' : undefined}>
                 <path
-                  d="M42 32C37 22 36 12.5 39.5 9.5c4-2 12 4.5 19 14Z"
-                  fill={`url(#${uid}-head-fur)`}
-                  stroke="#CFC2AE"
-                  strokeWidth="0.85"
-                  strokeLinejoin="round"
+                  d="M49 33c-3-8.5-3.5-17.5-.5-20.5 3-1.5 9.5 4.5 14 13Z"
+                  fill={`url(#${uid}-fur-head)`}
                 />
                 <path
-                  d="M45 27c-3-6-3-10.8-1-13 3 .8 7 4 10 8Z"
+                  d="M51 29.5c-2.2-5.5-2.2-10.5-.4-12.5 2.4.6 5.8 3.6 8.2 7.5Z"
                   fill={`url(#${uid}-ear-inner)`}
                 />
                 <path
-                  d="M45.5 23.5c2-1.5 4.2-1.2 6 .5"
+                  d="M51.5 26.5c1.5-1.4 3.2-1.2 4.5.2"
                   fill="none"
                   stroke="#FFFDF9"
-                  strokeWidth="1.2"
+                  strokeWidth="1"
                   strokeLinecap="round"
                   opacity="0.85"
                 />
               </g>
 
-              {/* Right ear */}
+              {/* Right pointed kitten ear */}
               <g className={animated && !sleeping ? 'mochi-cat-ear-right' : undefined}>
                 <path
-                  d="M98 32c5-10 6-19.5 2.5-22.5-4-2-12 4.5-19 14Z"
-                  fill={`url(#${uid}-head-fur)`}
-                  stroke="#CFC2AE"
-                  strokeWidth="0.85"
-                  strokeLinejoin="round"
+                  d="M91 33c3-8.5 3.5-17.5.5-20.5-3-1.5-9.5 4.5-14 13Z"
+                  fill={`url(#${uid}-fur-head)`}
                 />
                 <path
-                  d="M95 27c3-6 3-10.8 1-13-3 .8-7 4-10 8Z"
+                  d="M89 29.5c2.2-5.5 2.2-10.5.4-12.5-2.4.6-5.8 3.6-8.2 7.5Z"
                   fill={`url(#${uid}-ear-inner)`}
                 />
                 <path
-                  d="M94.5 23.5c-2-1.5-4.2-1.2-6 .5"
+                  d="M88.5 26.5c-1.5-1.4-3.2-1.2-4.5.2"
                   fill="none"
                   stroke="#FFFDF9"
-                  strokeWidth="1.2"
+                  strokeWidth="1"
                   strokeLinecap="round"
                   opacity="0.85"
                 />
               </g>
 
-              {/* Soft fluffy cheeks + head */}
+              {/* Naturally proportioned feline head with soft cheek tufts */}
               <path
-                d="M70 16.5c18 0 31.5 11.5 32 27 .4 12.5-7 25.5-32 27.2-25-1.7-32.4-14.7-32-27.2.5-15.5 14-27 32-27Z"
-                fill={`url(#${uid}-head-fur)`}
-                stroke="#CFC2AE"
-                strokeWidth="0.9"
+                d="M70 21c13.5 0 22.5 8.8 23.2 21.2.4 7.8-3.8 16.2-11.2 20.5-4.4 2.6-8 3.6-12 3.6s-7.6-1-12-3.6c-7.4-4.3-11.6-12.7-11.2-20.5C47.5 29.8 56.5 21 70 21Z"
+                fill={`url(#${uid}-fur-head)`}
               />
-              {/* Soft cheek fluff highlights */}
+              {/* Fine fur strands on crown & cheeks */}
               <path
-                d="M43 26c-6 7.5-7 22-1 33"
-                fill="none"
-                stroke="#FFFFFF"
-                strokeWidth="2.4"
-                strokeLinecap="round"
-                opacity="0.6"
-              />
-              <path
-                d="M65 21l-1.5 6M70 19.8v6.5M75 21l1.5 6"
+                d="M66.5 24.5l-1 4.5M70 23.8v5M73.5 24.5l1 4.5"
                 fill="none"
                 stroke="#CFC2AE"
-                strokeWidth="1"
+                strokeWidth="0.8"
                 strokeLinecap="round"
-                opacity="0.4"
+                opacity="0.45"
+              />
+              <path
+                d="M49 32c-3 6-3 14.5 1.5 21.5M91 32c3 6 3 14.5-1.5 21.5"
+                fill="none"
+                stroke="#FFFDF9"
+                strokeWidth="1.4"
+                strokeLinecap="round"
+                opacity="0.65"
               />
 
+              {/* Proportionate, expressive almond feline eyes */}
               {sleeping ? (
-                <g fill="none" stroke="#4F453B" strokeWidth="2" strokeLinecap="round">
-                  <path d="M48.5 45c5 4.6 12.5 4.6 17.5 0" />
-                  <path d="M74 45c5 4.6 12.5 4.6 17.5 0" />
+                <g fill="none" stroke="#5A4F44" strokeWidth="1.5" strokeLinecap="round">
+                  <path d="M54.5 43.2c3.2 2.4 7.4 2.4 10.2 0" />
+                  <path d="M75.3 43.2c3.2 2.4 7.4 2.4 10.2 0" />
                 </g>
               ) : (
                 <g className={animated ? 'mochi-cat-blink' : undefined}>
-                  {/* Soft orbital socket shadow */}
-                  <ellipse cx="56.5" cy="45.6" rx="9" ry="9.5" fill="#B5A694" opacity="0.22" />
-                  <ellipse cx="83.5" cy="45.6" rx="9" ry="9.5" fill="#B5A694" opacity="0.22" />
+                  {/* Subtle orbital fur shadow */}
+                  <ellipse cx="59.5" cy="42.4" rx="6.2" ry="5.1" fill="#B8A996" opacity="0.22" />
+                  <ellipse cx="80.5" cy="42.4" rx="6.2" ry="5.1" fill="#B8A996" opacity="0.22" />
 
-                  {/* Glossy dark eye base */}
-                  <ellipse cx="56.5" cy="45.2" rx="7.9" ry="8.7" fill="#181412" />
-                  <ellipse cx="83.5" cy="45.2" rx="7.9" ry="8.7" fill="#181412" />
+                  {/* Almond eye shape */}
+                  <path
+                    d="M54 42.4c1.8-3.8 8.8-3.8 11 0-2 3.8-9 3.8-11 0Z"
+                    fill="#1C1714"
+                  />
+                  <path
+                    d="M75 42.4c2.2-3.8 9.2-3.8 11 0-2 3.8-9 3.8-11 0Z"
+                    fill="#1C1714"
+                  />
 
                   <g
                     className="mochi-cat-pupils"
@@ -376,59 +345,58 @@ export function MochiCat({
                       transform: 'translate(var(--mochi-look-x, 0px), var(--mochi-look-y, 0px))',
                     }}
                   >
-                    <ellipse cx="56.5" cy="46.1" rx="6.4" ry="7.1" fill={`url(#${uid}-iris)`} />
-                    <ellipse cx="83.5" cy="46.1" rx="6.4" ry="7.1" fill={`url(#${uid}-iris)`} />
-                    <ellipse cx="56.5" cy="46.5" rx="3.1" ry="5" fill="#13100E" />
-                    <ellipse cx="83.5" cy="46.5" rx="3.1" ry="5" fill="#13100E" />
-                    {/* Primary glossy studio catchlight */}
-                    <circle cx="53.7" cy="40.9" r="1.95" fill="#FFFFFF" />
-                    <circle cx="80.7" cy="40.9" r="1.95" fill="#FFFFFF" />
-                    {/* Secondary bounce catchlight */}
-                    <circle cx="59.4" cy="50.1" r="0.85" fill="#FFFFFF" opacity="0.82" />
-                    <circle cx="86.4" cy="50.1" r="0.85" fill="#FFFFFF" opacity="0.82" />
+                    <ellipse cx="59.5" cy="42.4" rx="3.9" ry="3.6" fill={`url(#${uid}-iris)`} />
+                    <ellipse cx="80.5" cy="42.4" rx="3.9" ry="3.6" fill={`url(#${uid}-iris)`} />
+                    {/* Natural feline pupil */}
+                    <ellipse cx="59.5" cy="42.5" rx="1.65" ry="2.75" fill="#120F0D" />
+                    <ellipse cx="80.5" cy="42.5" rx="1.65" ry="2.75" fill="#120F0D" />
+                    {/* Crisp studio catchlights */}
+                    <circle cx="57.9" cy="40.9" r="1.05" fill="#FFFFFF" />
+                    <circle cx="78.9" cy="40.9" r="1.05" fill="#FFFFFF" />
+                    <circle cx="61.1" cy="43.8" r="0.45" fill="#FFFFFF" opacity="0.75" />
+                    <circle cx="82.1" cy="43.8" r="0.45" fill="#FFFFFF" opacity="0.75" />
                   </g>
 
-                  {/* Soft upper lash line */}
+                  {/* Delicate upper lash line */}
                   <path
-                    d="M49.2 39.8c4.4-2.4 9.5-2.4 14.3 0M76.5 39.8c4.8-2.4 9.9-2.4 14.3 0"
+                    d="M53.8 41.8c2.2-3.2 9.2-3.2 11.4 0M74.8 41.8c2.2-3.2 9.2-3.2 11.4 0"
                     fill="none"
-                    stroke="#3C322A"
-                    strokeWidth="1.15"
+                    stroke="#3E332A"
+                    strokeWidth="0.9"
                     strokeLinecap="round"
-                    opacity="0.45"
+                    opacity="0.5"
                   />
                 </g>
               )}
 
-              {/* Soft natural rosy cheek warmth & plush muzzle */}
-              <ellipse cx="45" cy="55.5" rx="6.2" ry="3.2" fill={colors.blush} opacity="0.32" />
-              <ellipse cx="95" cy="55.5" rx="6.2" ry="3.2" fill={colors.blush} opacity="0.32" />
-              <ellipse cx="70" cy="56.8" rx="9.5" ry="5.5" fill="#FFFDF9" opacity="0.72" />
+              {/* Soft natural muzzle pads */}
+              <ellipse cx="66.8" cy="53.6" rx="4.2" ry="3" fill="#FFFDF9" opacity="0.8" />
+              <ellipse cx="73.2" cy="53.6" rx="4.2" ry="3" fill="#FFFDF9" opacity="0.8" />
 
-              {/* Soft 3D pink nose */}
+              {/* Small natural pink cat nose */}
               <path
-                d="M66.8 55.2c1.9-1.4 4.5-1.4 6.4 0-1 2.3-2.3 3.1-3.2 3.1s-2.2-.8-3.2-3.1Z"
+                d="M67.7 50.8c1.4-.9 3.2-.9 4.6 0-.7 1.7-1.6 2.3-2.3 2.3s-1.6-.6-2.3-2.3Z"
                 fill={`url(#${uid}-nose)`}
               />
-              <ellipse cx="69" cy="54.9" rx="1" ry="0.55" fill="#FFFFFF" opacity="0.75" />
+              <ellipse cx="69.3" cy="50.5" rx="0.75" ry="0.4" fill="#FFFFFF" opacity="0.72" />
 
-              {/* Gentle mouth */}
+              {/* Delicate feline mouth */}
               <path
-                d="M70 58.3c0 2.6-3.4 3.4-5.4 1.2M70 58.3c0 2.6 3.4 3.4 5.4 1.2"
+                d="M70 53.1v1.2M70 54.3c0 1.6-2.3 2.1-3.6.7M70 54.3c0 1.6 2.3 2.1 3.6.7"
                 fill="none"
-                stroke="#6C5F53"
-                strokeWidth="1.15"
+                stroke="#7A6C5E"
+                strokeWidth="0.9"
                 strokeLinecap="round"
               />
 
-              {/* Delicate whiskers */}
+              {/* Fine natural whiskers */}
               <path
-                d="M36 51c-9-3-15-4-20-4M36 55c-9 0-15 1-20 3M36 59c-8 2-13 5-17 8M104 51c9-3 15-4 20-4M104 55c9 0 15 1 20 3M104 59c8 2 13 5 17 8"
+                d="M52 51c-7.5-1.8-13-2.2-17.5-1.8M52 53.6c-7.5 0-13 .8-17.5 2.2M52.5 56.2c-6.5 1.5-11 3.5-14.5 5.5M88 51c7.5-1.8 13-2.2 17.5-1.8M88 53.6c7.5 0 13 .8 17.5 2.2M87.5 56.2c6.5 1.5 11 3.5 14.5 5.5"
                 fill="none"
-                stroke="#8F8375"
-                strokeWidth="0.75"
+                stroke="#8F8274"
+                strokeWidth="0.6"
                 strokeLinecap="round"
-                opacity="0.42"
+                opacity="0.45"
               />
             </g>
           </g>

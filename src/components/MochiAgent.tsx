@@ -319,7 +319,7 @@ export function MochiAgent() {
                   </button>
                   <span
                     aria-hidden="true"
-                    className="absolute -bottom-1.5 right-8 h-3 w-3 rotate-45 border-b border-r border-border bg-background"
+                    className="absolute -bottom-1.5 right-6 h-3 w-3 rotate-45 border-b border-r border-border bg-background sm:right-10"
                   />
                 </motion.aside>
               ) : hovered && !sleeping ? (
@@ -338,7 +338,7 @@ export function MochiAgent() {
                   </span>
                   <span
                     aria-hidden="true"
-                    className="absolute -bottom-1.5 right-7 h-3 w-3 rotate-45 border-b border-r border-border bg-background"
+                    className="absolute -bottom-1.5 right-6 h-3 w-3 rotate-45 border-b border-r border-border bg-background sm:right-10"
                   />
                 </motion.div>
               ) : null}
@@ -397,7 +397,7 @@ export function MochiAgent() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 10, scale: 0.98 }}
             transition={{ duration: reduceMotion ? 0 : 0.28, ease: [0.16, 1, 0.3, 1] }}
-            className="fixed bottom-3 right-3 z-50 flex max-h-[min(88dvh,650px)] w-[calc(100vw-1.5rem)] max-w-[400px] flex-col overflow-hidden rounded-[24px] border border-border bg-background shadow-[0_30px_90px_-30px_rgb(0_0_0/0.4)] sm:bottom-6 sm:right-6"
+            className="fixed bottom-3 right-3 z-50 flex max-h-[min(84dvh,600px)] w-[calc(100vw-1.5rem)] max-w-[390px] flex-col overflow-hidden rounded-[22px] border border-border bg-background shadow-[0_28px_80px_-28px_rgb(0_0_0/0.35)] sm:bottom-6 sm:right-6"
           >
             <div className="relative shrink-0 overflow-hidden border-b border-border bg-muted-surface/60 p-3.5 sm:p-4">
               <div className="flex items-center gap-3">

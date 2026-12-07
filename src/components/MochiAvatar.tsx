@@ -7,8 +7,8 @@ interface MochiAvatarProps {
 }
 
 /**
- * Compact 3D-shaded Mochi face for the navbar and message bubbles.
- * Matches MochiCat's soft cream-white volumetric look down to 18px.
+ * Compact cream-white kitten face matching MochiCat's natural proportions
+ * down to 18px in the panel header and message bubbles.
  */
 export function MochiAvatar({ className = 'h-10 w-10', animated = false }: MochiAvatarProps) {
   const rawId = useId();
@@ -18,124 +18,71 @@ export function MochiAvatar({ className = 'h-10 w-10', animated = false }: Mochi
   return (
     <svg viewBox="0 0 64 64" className={className} aria-hidden="true" focusable="false">
       <defs>
-        <radialGradient id={`${uid}-fur`} cx="36%" cy="26%" r="78%">
-          <stop offset="0" stopColor="#FFFFFF" />
-          <stop offset="0.42" stopColor={colors.furLight} />
-          <stop offset="0.75" stopColor={colors.fur} />
-          <stop offset="1" stopColor="#CEC0AC" />
+        <radialGradient id={`${uid}-fur`} cx="38%" cy="28%" r="76%">
+          <stop offset="0" stopColor="#FFFDF9" />
+          <stop offset="0.48" stopColor={colors.furLight} />
+          <stop offset="0.78" stopColor={colors.fur} />
+          <stop offset="1" stopColor="#CFC1AC" />
         </radialGradient>
-        <radialGradient id={`${uid}-ear`} cx="44%" cy="30%" r="76%">
-          <stop offset="0" stopColor="#EBD0CA" />
-          <stop offset="1" stopColor="#BA8F88" />
+        <radialGradient id={`${uid}-ear`} cx="45%" cy="34%" r="74%">
+          <stop offset="0" stopColor="#E6C6BF" />
+          <stop offset="1" stopColor="#B0867F" />
         </radialGradient>
-        <radialGradient id={`${uid}-iris`} cx="38%" cy="30%" r="76%">
-          <stop offset="0" stopColor="#D5C0A3" />
-          <stop offset="0.52" stopColor={colors.eye} />
+        <radialGradient id={`${uid}-iris`} cx="42%" cy="38%" r="74%">
+          <stop offset="0" stopColor="#D6C4A5" />
+          <stop offset="0.5" stopColor="#9A8263" />
           <stop offset="1" stopColor="#4A3B2E" />
         </radialGradient>
-        <radialGradient id={`${uid}-nose`} cx="38%" cy="30%" r="75%">
-          <stop offset="0" stopColor="#EBB4AE" />
-          <stop offset="1" stopColor="#A66B65" />
+        <radialGradient id={`${uid}-nose`} cx="40%" cy="32%" r="72%">
+          <stop offset="0" stopColor="#E8B3AD" />
+          <stop offset="1" stopColor="#A26862" />
         </radialGradient>
-        <linearGradient id={`${uid}-tag`} x1="28" y1="47" x2="37" y2="54" gradientUnits="userSpaceOnUse">
-          <stop offset="0" stopColor="#FFFFFF" />
-          <stop offset="0.56" stopColor={colors.tag} />
-          <stop offset="1" stopColor="#B8B0A3" />
-        </linearGradient>
       </defs>
 
-      <ellipse cx="32" cy="59" rx="16" ry="2.4" fill="#0A0A0A" opacity="0.1" />
+      <ellipse cx="32" cy="57" rx="14" ry="2" fill="#0A0A0A" opacity="0.1" />
 
       <g className={animated ? 'mochi-cat-ear-left' : undefined}>
-        <path
-          d="M15 26C10 17 11 8 14 7c5 0 11 6 17 15Z"
-          fill={`url(#${uid}-fur)`}
-          stroke="#CFC2AE"
-          strokeWidth="0.7"
-          strokeLinejoin="round"
-        />
-        <path d="M17 23c-2-4-2-8 0-10 2 1 5 3 8 6Z" fill={`url(#${uid}-ear)`} />
+        <path d="M16 25c-2.8-7.5-3.2-15-.4-17.5 2.8-1.2 8.2 4 12 11.5Z" fill={`url(#${uid}-fur)`} />
+        <path d="M18 22.5c-1.8-4.5-1.8-8.5-.2-10.2 2 .5 4.8 3 6.8 6.2Z" fill={`url(#${uid}-ear)`} />
       </g>
       <g className={animated ? 'mochi-cat-ear-right' : undefined}>
-        <path
-          d="M49 26c5-9 4-18 1-19-5 0-11 6-17 15Z"
-          fill={`url(#${uid}-fur)`}
-          stroke="#CFC2AE"
-          strokeWidth="0.7"
-          strokeLinejoin="round"
-        />
-        <path d="M47 23c2-4 2-8 0-10-2 1-5 3-8 6Z" fill={`url(#${uid}-ear)`} />
+        <path d="M48 25c2.8-7.5 3.2-15 .4-17.5-2.8-1.2-8.2 4-12 11.5Z" fill={`url(#${uid}-fur)`} />
+        <path d="M46 22.5c1.8-4.5 1.8-8.5.2-10.2-2 .5-4.8 3-6.8 6.2Z" fill={`url(#${uid}-ear)`} />
       </g>
 
-      <ellipse
-        cx="32"
-        cy="31"
-        rx="19.5"
-        ry="18"
-        fill={`url(#${uid}-fur)`}
-        stroke="#CFC2AE"
-        strokeWidth="0.75"
-      />
       <path
-        d="M17.5 23c-4.5 5-4.5 15-1 21"
-        fill="none"
-        stroke="#FFFFFF"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-        opacity="0.55"
+        d="M32 16c11 0 18.2 7.2 18.8 17.2.3 6.2-3 13-9 16.5-3.6 2.1-6.5 2.9-9.8 2.9s-6.2-.8-9.8-2.9c-6-3.5-9.3-10.3-9-16.5C13.8 23.2 21 16 32 16Z"
+        fill={`url(#${uid}-fur)`}
       />
 
       <g className={animated ? 'mochi-cat-blink' : undefined}>
-        <ellipse cx="24" cy="31" rx="4.9" ry="5.5" fill="#181412" />
-        <ellipse cx="40" cy="31" rx="4.9" ry="5.5" fill="#181412" />
-        <ellipse cx="24" cy="31.5" rx="3.9" ry="4.4" fill={`url(#${uid}-iris)`} />
-        <ellipse cx="40" cy="31.5" rx="3.9" ry="4.4" fill={`url(#${uid}-iris)`} />
-        <ellipse cx="24" cy="31.9" rx="1.9" ry="3.1" fill="#13100E" />
-        <ellipse cx="40" cy="31.9" rx="1.9" ry="3.1" fill="#13100E" />
-        <circle cx="22.3" cy="28.1" r="1.25" fill="#FFFFFF" />
-        <circle cx="38.3" cy="28.1" r="1.25" fill="#FFFFFF" />
+        <path d="M19.5 32.8c1.5-3 7.1-3 8.8 0-1.6 3-7.2 3-8.8 0Z" fill="#1C1714" />
+        <path d="M35.7 32.8c1.7-3 7.3-3 8.8 0-1.6 3-7.2 3-8.8 0Z" fill="#1C1714" />
+        <ellipse cx="23.9" cy="32.8" rx="3.1" ry="2.8" fill={`url(#${uid}-iris)`} />
+        <ellipse cx="40.1" cy="32.8" rx="3.1" ry="2.8" fill={`url(#${uid}-iris)`} />
+        <ellipse cx="23.9" cy="32.9" rx="1.3" ry="2.1" fill="#120F0D" />
+        <ellipse cx="40.1" cy="32.9" rx="1.3" ry="2.1" fill="#120F0D" />
+        <circle cx="22.7" cy="31.7" r="0.85" fill="#FFFFFF" />
+        <circle cx="38.9" cy="31.7" r="0.85" fill="#FFFFFF" />
       </g>
 
-      <ellipse cx="17.8" cy="37.5" rx="3.6" ry="1.8" fill={colors.blush} opacity="0.28" />
-      <ellipse cx="46.2" cy="37.5" rx="3.6" ry="1.8" fill={colors.blush} opacity="0.28" />
-      <ellipse cx="32" cy="39.2" rx="5.8" ry="3.2" fill="#FFFDF9" opacity="0.65" />
+      <ellipse cx="29.6" cy="41.4" rx="3.2" ry="2.2" fill="#FFFDF9" opacity="0.75" />
+      <ellipse cx="34.4" cy="41.4" rx="3.2" ry="2.2" fill="#FFFDF9" opacity="0.75" />
 
       <path
-        d="M30.5 39.5c.95-0.7 2.15-0.7 3.1 0-0.5 1.25-1.2 1.65-1.55 1.65s-1.05-0.4-1.55-1.65Z"
+        d="M30.2 39.2c1.1-.7 2.5-.7 3.6 0-.5 1.3-1.2 1.8-1.8 1.8s-1.3-.5-1.8-1.8Z"
         fill={`url(#${uid}-nose)`}
       />
       <path
-        d="M32 41.2c0 1.5-2.2 2-3.5 0.7M32 41.2c0 1.5 2.2 2 3.5 0.7"
+        d="M32 41v1M32 42c0 1.2-1.8 1.6-2.8.5M32 42c0 1.2 1.8 1.6 2.8.5"
         fill="none"
-        stroke="#6C5F53"
-        strokeWidth="0.85"
+        stroke="#7A6C5E"
+        strokeWidth="0.75"
         strokeLinecap="round"
-      />
-      <path
-        d="M13 34h6M13 37h5.5M51 34h-6M51 37h-5.5"
-        fill="none"
-        stroke="#8F8375"
-        strokeWidth="0.65"
-        strokeLinecap="round"
-        opacity="0.4"
       />
 
-      <path
-        d="M20 46c7 3 17 3 24 0"
-        fill="none"
-        stroke={colors.collar}
-        strokeWidth="2.8"
-        strokeLinecap="round"
-      />
-      <circle
-        cx="32"
-        cy="50"
-        r="2.8"
-        fill={`url(#${uid}-tag)`}
-        stroke="#A59D90"
-        strokeWidth="0.6"
-      />
-      <circle cx="31.1" cy="49.2" r="0.7" fill="#FFFFFF" opacity="0.6" />
+      <path d="M21 48c5.5 2.4 16.5 2.4 22 0" fill="none" stroke="#262626" strokeWidth="2" strokeLinecap="round" />
+      <rect x="27.5" y="49.5" width="9" height="4" rx="2" fill="#E6E1D6" stroke="#9C9488" strokeWidth="0.45" />
     </svg>
   );
 }
