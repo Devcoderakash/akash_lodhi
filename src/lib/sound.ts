@@ -4,15 +4,13 @@ export type CatSoundKind = 'welcome' | 'soft' | 'playful' | 'purr' | 'sleep';
 
 export interface SoundPreferences {
   enabled: boolean;
-  ambientVolume: number; // 0..1 (default 0.13 => 13%)
   sfxVolume: number; // 0..1 (default 0.45 => 45%)
 }
 
-const SESSION_KEY = 'mochi:sound:v1';
+const SESSION_KEY = 'mochi:sound:v2';
 
 const DEFAULT_PREFS: SoundPreferences = {
   enabled: false,
-  ambientVolume: 0.13,
   sfxVolume: 0.45,
 };
 
@@ -23,8 +21,6 @@ const CAT_SOUND_PATHS: Record<CatSoundKind, string> = {
   purr: '/audio/purr.wav',
   sleep: '/audio/sleep-breath.wav',
 };
-
-const AMBIENT_PATH = '/audio/ambient-lullaby.wav';
 
 function clamp01(value: number): number {
   return Math.max(0, Math.min(1, value));
@@ -37,10 +33,6 @@ export function loadSoundPreferences(): SoundPreferences {
     const parsed = JSON.parse(raw) as Partial<SoundPreferences>;
     return {
       enabled: Boolean(parsed.enabled),
-      ambientVolume:
-        typeof parsed.ambientVolume === 'number'
-          ? clamp01(parsed.ambientVolume)
-          : DEFAULT_PREFS.ambientVolume,
       sfxVolume:
         typeof parsed.sfxVolume === 'number'
           ? clamp01(parsed.sfxVolume)
@@ -60,12 +52,11 @@ export function saveSoundPreferences(prefs: SoundPreferences): void {
 }
 
 /**
- * Lightweight audio controller for Mochi.
- * Never autoplays before explicit user interaction, prevents overlapping
- * cat SFX, and cleans up all Audio instances on unmount.
+ * Lightweight cat SFX controller for Mochi.
+ * Never plays before explicit user interaction, prevents overlapping
+ * cat sounds, and cleans up all Audio instances on unmount.
  */
 export class MochiSoundController {
-  private ambient: HTMLAudioElement | null = null;
   private activeSfx: HTMLAudioElement | null = null;
   private lastPurrAt = 0;
   private prefs: SoundPreferences;
@@ -74,55 +65,11 @@ export class MochiSoundController {
     this.prefs = { ...initialPrefs };
   }
 
-  private ensureAmbient(): HTMLAudioElement | null {
-    if (typeof Audio === 'undefined') return null;
-    if (!this.ambient) {
-      const audio = new Audio(withBase(AMBIENT_PATH));
-      audio.loop = true;
-      audio.preload = 'none';
-      audio.volume = this.prefs.ambientVolume;
-      this.ambient = audio;
-    }
-    return this.ambient;
-  }
-
-  async setEnabled(enabled: boolean): Promise<boolean> {
+  setEnabled(enabled: boolean): void {
     this.prefs = { ...this.prefs, enabled };
     saveSoundPreferences(this.prefs);
-
     if (!enabled) {
       this.pauseAll();
-      return false;
-    }
-
-    const ambient = this.ensureAmbient();
-    if (!ambient) return false;
-    ambient.volume = this.prefs.ambientVolume;
-
-    if (this.prefs.ambientVolume > 0) {
-      try {
-        await ambient.play();
-        return true;
-      } catch {
-        // Autoplay blocked until next user gesture.
-        return false;
-      }
-    }
-    return true;
-  }
-
-  setAmbientVolume(volume: number): void {
-    const clamped = clamp01(volume);
-    this.prefs = { ...this.prefs, ambientVolume: clamped };
-    saveSoundPreferences(this.prefs);
-
-    if (this.ambient) {
-      this.ambient.volume = clamped;
-      if (clamped === 0) {
-        this.ambient.pause();
-      } else if (this.prefs.enabled && this.ambient.paused) {
-        this.ambient.play().catch(() => {});
-      }
     }
   }
 
@@ -178,9 +125,6 @@ export class MochiSoundController {
   }
 
   pauseAll(): void {
-    if (this.ambient) {
-      this.ambient.pause();
-    }
     if (this.activeSfx) {
       this.activeSfx.pause();
       this.activeSfx.currentTime = 0;
@@ -190,9 +134,5 @@ export class MochiSoundController {
 
   dispose(): void {
     this.pauseAll();
-    if (this.ambient) {
-      this.ambient.src = '';
-      this.ambient = null;
-    }
   }
 }

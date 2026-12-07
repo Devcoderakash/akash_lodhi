@@ -127,7 +127,6 @@ export function MochiAgent() {
     markIntroSeen();
     setOpen(true);
     if (soundPrefs.enabled) {
-      void soundRef.current?.setEnabled(true);
       soundRef.current?.playCat('soft');
     }
   };
@@ -239,20 +238,15 @@ export function MochiAgent() {
     };
   }, []);
 
-  const toggleSound = async () => {
+  const toggleSound = () => {
     const nextEnabled = !soundPrefs.enabled;
     setSoundPrefs((prev) => ({ ...prev, enabled: nextEnabled }));
     const controller = soundRef.current;
     if (!controller) return;
-    await controller.setEnabled(nextEnabled);
+    controller.setEnabled(nextEnabled);
     if (nextEnabled) {
       controller.playCat('welcome');
     }
-  };
-
-  const handleAmbientVolume = (value: number) => {
-    setSoundPrefs((prev) => ({ ...prev, ambientVolume: value }));
-    soundRef.current?.setAmbientVolume(value);
   };
 
   const handleSfxVolume = (value: number) => {
@@ -516,24 +510,7 @@ export function MochiAgent() {
               </div>
 
               {mixerOpen ? (
-                <div className="mt-3 space-y-2.5 border-t border-border pt-3">
-                  <div className="flex items-center justify-between gap-3">
-                    <label
-                      htmlFor="mochi-ambient-vol"
-                      className="font-mono text-[10px] uppercase tracking-[0.06em] text-muted"
-                    >
-                      Ambient · {Math.round(soundPrefs.ambientVolume * 100)}%
-                    </label>
-                    <input
-                      id="mochi-ambient-vol"
-                      type="range"
-                      min={0}
-                      max={35}
-                      value={Math.round(soundPrefs.ambientVolume * 100)}
-                      onChange={(e) => handleAmbientVolume(Number(e.target.value) / 100)}
-                      className="h-1 w-32 cursor-pointer accent-foreground"
-                    />
-                  </div>
+                <div className="mt-3 border-t border-border pt-3">
                   <div className="flex items-center justify-between gap-3">
                     <label
                       htmlFor="mochi-sfx-vol"
