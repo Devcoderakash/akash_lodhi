@@ -32,7 +32,7 @@ export const MOCHI_HOVER_LINES = [
 ] as const;
 
 export const MOCHI_INTRO = {
-  title: 'Hey! I’m Mochi',
+  title: 'Hey! I’m Mochi 🐾',
   body: 'Akash’s little companion. Let me show you around!',
   action: 'Show me around',
 } as const;
