@@ -548,6 +548,22 @@
   transition: transform 0.12s linear;
 }
 
+.mochi-cat-paw-wave {
+  transform-box: fill-box;
+  transform-origin: 20% 15%;
+  animation: mochiCatPawWave 0.65s ease-in-out infinite;
+}
+
+@keyframes mochiCatPawWave {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(-18deg);
+  }
+}
+
 .mochi-cat-sleeping .mochi-cat-breathe {
   animation-duration: 7.2s;
 }
@@ -657,6 +673,7 @@
   .mochi-cat-ear-left,
   .mochi-cat-ear-right,
   .mochi-cat-blink,
+  .mochi-cat-paw-wave,
   .mochi-zzz {
     animation: none;
   }
