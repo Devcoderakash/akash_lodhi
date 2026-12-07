@@ -330,7 +330,7 @@ function Hero() {
                   className="inline-flex min-h-11 items-center gap-2 transition-colors duration-300 hover:text-accent-text"
                 >
                   <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
-                  Now: AuraForge + WT&amp;tudio
+                  Now: WT&amp;tudio
                 </a>
                 <a
                   href="#credentials"
@@ -728,9 +728,18 @@ function NowSection() {
         <div className="mt-14 grid gap-4 md:grid-cols-2">
           {PORTFOLIO_CONTENT.buildingNext.map((item, index) => {
             const active = item.badge !== 'Idea';
+            const isPrimary = index === 0;
             return (
-              <Reveal key={item.id} delay={index * 0.05} className="h-full">
-                <article className="card-hover flex h-full flex-col rounded-[20px] border border-border p-5 sm:p-7 md:p-9">
+              <Reveal
+                key={item.id}
+                delay={index * 0.05}
+                className={`h-full ${isPrimary ? 'md:col-span-2' : ''}`}
+              >
+                <article
+                  className={`card-hover flex h-full flex-col rounded-[20px] border p-5 sm:p-7 md:p-9 ${
+                    isPrimary ? 'border-foreground bg-muted-surface/35' : 'border-border'
+                  }`}
+                >
                   <div className="flex items-center justify-between gap-4">
                     <span className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.08em] text-muted">
                       {active ? (

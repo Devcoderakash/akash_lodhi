@@ -84,7 +84,7 @@ const WORK_REPLY: MochiReply = {
 };
 
 const ABOUT_REPLY: MochiReply = {
-  text: `That’s my human! ${PORTFOLIO_CONTENT.hero.subline} He studies BTech CS (AI and Data Science) at SISTec, Bhopal, and builds through AuraForge and WT&tudio.`,
+  text: `That’s my human! ${PORTFOLIO_CONTENT.hero.subline} He studies BTech CS (AI and Data Science) at SISTec, Bhopal, and builds through WT&tudio.`,
   actions: [
     { label: 'See capabilities', href: '#capabilities' },
     { label: 'See the journey', href: '#journey' },
@@ -120,7 +120,7 @@ const CONTACT_REPLY: MochiReply = {
 };
 
 const JOURNEY_REPLY: MochiReply = {
-  text: `My human studies BTech CS (AI and Data Science) at SISTec, Bhopal. He was 2nd Runner-Up at the Rising India Hackathon, NIT Nagpur, and an APEX 1.0 participant. Along the way he shipped ${PROJECT_COUNT} projects and turned the work into AuraForge and WT&tudio.`,
+  text: `My human studies BTech CS (AI and Data Science) at SISTec, Bhopal. He was 2nd Runner-Up at the Rising India Hackathon, NIT Nagpur, and an APEX 1.0 participant. Along the way he shipped ${PROJECT_COUNT} projects and turned the work into WT&tudio.`,
   actions: [
     { label: 'See the journey', href: '#journey' },
     { label: 'See certifications', href: '#credentials' },
@@ -136,7 +136,7 @@ const CREDENTIALS_REPLY: MochiReply = {
 };
 
 const NOW_REPLY: MochiReply = {
-  text: 'AuraForge is the venture arm for focused SaaS products. WT&tudio is an active creative technology studio. Two ideas are on the bench: AI Micro-Ops for local shops and a builder context memory tool.',
+  text: 'WT&tudio is Akash’s active creative technology studio building expressive digital experiences and modern web solutions. Two ideas are on the bench: AI Micro-Ops for local shops and a builder context memory tool.',
   actions: [{ label: 'See what is next', href: '#now' }],
 };
 

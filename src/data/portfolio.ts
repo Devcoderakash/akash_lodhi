@@ -8,7 +8,7 @@ export interface CapabilityItem {
 export interface NextItem {
   id: string;
   title: string;
-  badge: 'Venture' | 'Active product' | 'Idea';
+  badge: 'Active Venture' | 'Idea';
   description: string;
 }
 
@@ -93,18 +93,11 @@ export const PORTFOLIO_CONTENT = {
   ] as CapabilityItem[],
   buildingNext: [
     {
-      id: 'auraforge',
-      title: 'AuraForge',
-      badge: 'Venture',
-      description:
-        'Spotting everyday operational friction and building focused SaaS products.',
-    },
-    {
       id: 'wttudio',
       title: 'WT&tudio',
-      badge: 'Active product',
+      badge: 'Active Venture',
       description:
-        'A creative technology studio crafting expressive digital experiences and web solutions.',
+        'A creative technology studio building expressive digital experiences, modern websites and innovative web solutions.',
     },
     {
       id: 'saas-micro-ops',
@@ -139,7 +132,7 @@ export const PORTFOLIO_CONTENT = {
     },
     {
       title: 'Entrepreneurial steps',
-      meta: 'AuraForge & WT&tudio',
+      meta: 'WT&tudio',
       line: 'Turning product curiosity and software craft into independent ventures and experiments.',
     },
   ] as PathItem[],
