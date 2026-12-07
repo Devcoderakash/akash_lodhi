@@ -1,8 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
 import type { FormEvent, PointerEvent as ReactPointerEvent } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { ArrowUp, ArrowUpRight, ChevronDown, PawPrint, X } from 'lucide-react';
+import { ArrowUp, ArrowUpRight, ChevronDown, PawPrint, SlidersHorizontal, Volume2, VolumeX, X } from 'lucide-react';
 import { PET_CONFIG } from '../config/pet.config';
+import {
+  MochiSoundController,
+  loadSoundPreferences,
+  type SoundPreferences,
+} from '../lib/sound';
 import {
   MOCHI_HOVER_LINES,
   MOCHI_INTRO,
@@ -98,6 +103,10 @@ export function MochiAgent() {
   const [hoverLine, setHoverLine] = useState(0);
   const [sleeping, setSleeping] = useState(false);
   const [activity, setActivity] = useState(0);
+  const [soundPrefs, setSoundPrefs] = useState<SoundPreferences>(() => loadSoundPreferences());
+  const [mixerOpen, setMixerOpen] = useState(false);
+  const soundRef = useRef<MochiSoundController | null>(null);
+  const interactionCountRef = useRef(0);
 
   const triggerRef = useRef<HTMLButtonElement | null>(null);
   const catStageRef = useRef<HTMLSpanElement | null>(null);
@@ -117,6 +126,10 @@ export function MochiAgent() {
     setIntroVisible(false);
     markIntroSeen();
     setOpen(true);
+    if (soundPrefs.enabled) {
+      void soundRef.current?.setEnabled(true);
+      soundRef.current?.playCat('soft');
+    }
   };
 
   const closePanel = () => {
@@ -192,9 +205,21 @@ export function MochiAgent() {
   }, [introVisible]);
 
   useEffect(() => {
+    const controller = new MochiSoundController(loadSoundPreferences());
+    soundRef.current = controller;
+    return () => {
+      controller.dispose();
+      soundRef.current = null;
+    };
+  }, []);
+
+  useEffect(() => {
     if (open || introVisible || sleeping) return;
 
-    const timer = window.setTimeout(() => setSleeping(true), PET_CONFIG.sleepTimeoutMs);
+    const timer = window.setTimeout(() => {
+      setSleeping(true);
+      soundRef.current?.playCat('sleep');
+    }, PET_CONFIG.sleepTimeoutMs);
     return () => window.clearTimeout(timer);
   }, [open, introVisible, sleeping, activity]);
 
@@ -214,11 +239,36 @@ export function MochiAgent() {
     };
   }, []);
 
+  const toggleSound = async () => {
+    const nextEnabled = !soundPrefs.enabled;
+    setSoundPrefs((prev) => ({ ...prev, enabled: nextEnabled }));
+    const controller = soundRef.current;
+    if (!controller) return;
+    await controller.setEnabled(nextEnabled);
+    if (nextEnabled) {
+      controller.playCat('welcome');
+    }
+  };
+
+  const handleAmbientVolume = (value: number) => {
+    setSoundPrefs((prev) => ({ ...prev, ambientVolume: value }));
+    soundRef.current?.setAmbientVolume(value);
+  };
+
+  const handleSfxVolume = (value: number) => {
+    setSoundPrefs((prev) => ({ ...prev, sfxVolume: value }));
+    soundRef.current?.setSfxVolume(value);
+  };
+
   const sendMessage = (rawInput: string) => {
     const text = rawInput.trim();
     if (!text || thinking) return;
 
     wake();
+    interactionCountRef.current += 1;
+    if (soundPrefs.enabled) {
+      soundRef.current?.playCat(interactionCountRef.current % 3 === 0 ? 'playful' : 'purr');
+    }
 
     const userMessage: ChatMessage = {
       id: nextId.current++,
@@ -253,6 +303,7 @@ export function MochiAgent() {
     wake();
     setHoverLine((line) => (line + 1) % MOCHI_HOVER_LINES.length);
     setHovered(true);
+    soundRef.current?.playCat('purr');
   };
 
   const resetCatLook = () => {
@@ -357,6 +408,21 @@ export function MochiAgent() {
               ) : null}
 
               <button
+                type="button"
+                onClick={toggleSound}
+                aria-label={soundPrefs.enabled ? 'Mute Mochi sound' : 'Enable Mochi sound'}
+                aria-pressed={soundPrefs.enabled}
+                title={soundPrefs.enabled ? 'Mute Mochi & ambient sound' : 'Enable Mochi & ambient sound'}
+                className="absolute bottom-1 left-0 z-10 inline-flex h-8 w-8 items-center justify-center rounded-full border border-border bg-background text-muted shadow-xs transition-colors duration-300 hover:border-foreground hover:text-foreground"
+              >
+                {soundPrefs.enabled ? (
+                  <Volume2 className="h-3.5 w-3.5 text-foreground" aria-hidden="true" />
+                ) : (
+                  <VolumeX className="h-3.5 w-3.5" aria-hidden="true" />
+                )}
+              </button>
+
+              <button
                 ref={triggerRef}
                 type="button"
                 onClick={openPanel}
@@ -415,15 +481,78 @@ export function MochiAgent() {
                     Purring · here to help
                   </p>
                 </div>
-                <button
-                  type="button"
-                  onClick={closePanel}
-                  aria-label="Minimize Mochi"
-                  className="inline-flex h-11 w-11 flex-none items-center justify-center rounded-full border border-border text-muted transition-colors duration-300 hover:border-foreground hover:text-foreground"
-                >
-                  <ChevronDown className="h-4 w-4" aria-hidden="true" />
-                </button>
+                <div className="flex items-center gap-1.5">
+                  <button
+                    type="button"
+                    onClick={toggleSound}
+                    aria-label={soundPrefs.enabled ? 'Mute Mochi sound' : 'Enable Mochi sound'}
+                    aria-pressed={soundPrefs.enabled}
+                    className="inline-flex h-10 w-10 flex-none items-center justify-center rounded-full border border-border text-muted transition-colors duration-300 hover:border-foreground hover:text-foreground"
+                  >
+                    {soundPrefs.enabled ? (
+                      <Volume2 className="h-4 w-4 text-foreground" aria-hidden="true" />
+                    ) : (
+                      <VolumeX className="h-4 w-4" aria-hidden="true" />
+                    )}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setMixerOpen((prev) => !prev)}
+                    aria-label="Sound settings"
+                    aria-expanded={mixerOpen}
+                    className="inline-flex h-10 w-10 flex-none items-center justify-center rounded-full border border-border text-muted transition-colors duration-300 hover:border-foreground hover:text-foreground"
+                  >
+                    <SlidersHorizontal className="h-3.5 w-3.5" aria-hidden="true" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={closePanel}
+                    aria-label="Minimize Mochi"
+                    className="inline-flex h-10 w-10 flex-none items-center justify-center rounded-full border border-border text-muted transition-colors duration-300 hover:border-foreground hover:text-foreground"
+                  >
+                    <ChevronDown className="h-4 w-4" aria-hidden="true" />
+                  </button>
+                </div>
               </div>
+
+              {mixerOpen ? (
+                <div className="mt-3 space-y-2.5 border-t border-border pt-3">
+                  <div className="flex items-center justify-between gap-3">
+                    <label
+                      htmlFor="mochi-ambient-vol"
+                      className="font-mono text-[10px] uppercase tracking-[0.06em] text-muted"
+                    >
+                      Ambient · {Math.round(soundPrefs.ambientVolume * 100)}%
+                    </label>
+                    <input
+                      id="mochi-ambient-vol"
+                      type="range"
+                      min={0}
+                      max={35}
+                      value={Math.round(soundPrefs.ambientVolume * 100)}
+                      onChange={(e) => handleAmbientVolume(Number(e.target.value) / 100)}
+                      className="h-1 w-32 cursor-pointer accent-foreground"
+                    />
+                  </div>
+                  <div className="flex items-center justify-between gap-3">
+                    <label
+                      htmlFor="mochi-sfx-vol"
+                      className="font-mono text-[10px] uppercase tracking-[0.06em] text-muted"
+                    >
+                      Cat sounds · {Math.round(soundPrefs.sfxVolume * 100)}%
+                    </label>
+                    <input
+                      id="mochi-sfx-vol"
+                      type="range"
+                      min={0}
+                      max={100}
+                      value={Math.round(soundPrefs.sfxVolume * 100)}
+                      onChange={(e) => handleSfxVolume(Number(e.target.value) / 100)}
+                      className="h-1 w-32 cursor-pointer accent-foreground"
+                    />
+                  </div>
+                </div>
+              ) : null}
             </div>
 
             <div
