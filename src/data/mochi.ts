@@ -41,7 +41,7 @@ const EMAIL = PORTFOLIO_CONTENT.contact.email;
 const EMAIL_HREF = `mailto:${EMAIL}`;
 const WHATSAPP = PORTFOLIO_CONTENT.contact.whatsappDisplay;
 const WHATSAPP_HREF = PORTFOLIO_CONTENT.contact.whatsappUrl;
-const PREFERRED_PROJECTS = ['stockin', 'homi', 'voltroute', 'resto', 'intelilearn', 'bunkkerrs']
+const PREFERRED_PROJECTS = ['stockin', 'homi', 'voltroute', 'intelilearn', 'bunkkerrs']
   .map((id) => PROJECTS.find((project) => project.id === id))
   .filter((project): project is ProjectItem => Boolean(project));
 
@@ -76,7 +76,7 @@ const HOME_REPLY: MochiReply = {
 };
 
 const WORK_REPLY: MochiReply = {
-  text: `Meow! Akash has ${PROJECT_COUNT} builds across SaaS, AI/ML, marketplaces, civic tech and CS foundations. A good place to start: ${PREFERRED_PROJECTS.map((project) => project.title).join(', ')}.`,
+  text: `Meow! Akash has ${PROJECT_COUNT} builds across SaaS, AI/ML, marketplaces and civic tech. A good place to start: ${PREFERRED_PROJECTS.map((project) => project.title).join(', ')}.`,
   actions: [
     { label: 'See selected work', href: '#work' },
     { label: `Open all ${PROJECT_COUNT} projects`, showAll: true },
