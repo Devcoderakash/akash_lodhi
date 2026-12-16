@@ -3,6 +3,7 @@ import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowLeft, ArrowRight, ArrowUpRight, Pause, Play } from 'lucide-react';
 import { EASE } from '../config/motion.config';
 import { withBase } from '../lib/base';
+import { PROJECTS } from '../data/projects';
 import {
   CERTIFICATION_CATEGORIES,
   PORTFOLIO_CONTENT,
@@ -17,6 +18,10 @@ type FilterValue = 'All' | CertificationCategory;
 
 const CERTIFICATIONS = PORTFOLIO_CONTENT.certifications;
 const CERTIFICATES = PORTFOLIO_CONTENT.certificates;
+const TOTAL_SKILLS = PORTFOLIO_CONTENT.skillsMatrix.reduce(
+  (sum, group) => sum + group.items.length,
+  0,
+);
 
 const FILTER_OPTIONS: FilterValue[] = ['All', ...CERTIFICATION_CATEGORIES];
 
@@ -36,10 +41,10 @@ const LINKEDIN_PROFILE_URL =
   'https://www.linkedin.com/in/-akash-lodhi/';
 
 const LINKEDIN_STATS = [
-  { value: '9', label: 'Licenses & certifications' },
-  { value: '28', label: 'Skills' },
-  { value: 'Projects', label: 'Case studies', compact: true },
-  { value: 'Featured', label: 'Profile highlights', compact: true },
+  { value: String(CERTIFICATIONS.length), label: 'Credly badges' },
+  { value: String(CERTIFICATES.length), label: 'Certificates' },
+  { value: String(TOTAL_SKILLS), label: 'Skills' },
+  { value: String(PROJECTS.length), label: 'Projects' },
 ];
 
 function CertificationCard({
@@ -401,13 +406,7 @@ export function CredentialsSection() {
             <div className="mt-8 grid grid-cols-2 gap-px overflow-hidden rounded-[14px] border border-border bg-border md:grid-cols-4">
               {LINKEDIN_STATS.map((stat) => (
                 <div key={stat.label} className="bg-background p-4 md:p-5">
-                  <p
-                    className={`font-medium leading-none tracking-[-0.04em] ${
-                      stat.compact
-                        ? 'text-[clamp(1.1rem,2vw,1.5rem)]'
-                        : 'text-[clamp(1.5rem,2.8vw,2rem)]'
-                    }`}
-                  >
+                  <p className="text-[clamp(1.5rem,2.8vw,2rem)] font-medium leading-none tracking-[-0.04em]">
                     {stat.value}
                   </p>
                   <p className="label mt-2">{stat.label}</p>
@@ -419,7 +418,7 @@ export function CredentialsSection() {
 
         <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <p className="label">
-            {CERTIFICATIONS.length} Credly badges · 9 LinkedIn licenses &amp; certifications
+            {CERTIFICATIONS.length} Credly badges · {CERTIFICATES.length} certificates
           </p>
           <a
             href={PORTFOLIO_CONTENT.credlyProfileUrl}
