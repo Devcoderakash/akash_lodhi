@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ArrowUpRight, BadgeCheck, X } from 'lucide-react';
 import type { CertificationItem } from '../data/portfolio';
+import { withBase } from '../lib/base';
 import { CertificationMark } from './CertificationArt';
 
 interface CertificationModalProps {
@@ -102,7 +103,7 @@ export function CertificationModal({ certificate, onClose }: CertificationModalP
                   </span>
                   <span className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.08em] text-accent-text">
                     <BadgeCheck className="h-3.5 w-3.5" aria-hidden="true" strokeWidth={1.8} />
-                    Verified credential
+                    {certificate.certificateImageUrl ? 'Verified certificate' : 'Verified credential'}
                   </span>
                 </div>
 
@@ -117,8 +118,20 @@ export function CertificationModal({ certificate, onClose }: CertificationModalP
                 </button>
               </div>
 
-              <div className="mt-7 flex flex-col gap-5 sm:flex-row sm:items-center">
-                <CertificationMark certificate={certificate} size="modal" />
+              {certificate.certificateImageUrl ? (
+                <div className="mt-6 overflow-hidden rounded-[16px] border border-border bg-muted-surface">
+                  <img
+                    src={withBase(certificate.certificateImageUrl)}
+                    alt={`${certificate.title} certificate`}
+                    className="max-h-[420px] w-full object-contain bg-white"
+                  />
+                </div>
+              ) : null}
+
+              <div className="mt-6 flex flex-col gap-5 sm:flex-row sm:items-center">
+                {!certificate.certificateImageUrl ? (
+                  <CertificationMark certificate={certificate} size="modal" />
+                ) : null}
                 <div className="min-w-0">
                   <p className="label">{certificate.issuer}</p>
                   <h2
@@ -162,21 +175,43 @@ export function CertificationModal({ certificate, onClose }: CertificationModalP
                 </div>
               </div>
 
-              <div className="mt-7 flex flex-col gap-4 border-t border-border pt-6 sm:flex-row sm:items-center sm:justify-between">
-                <a
-                  href={certificate.credentialUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="btn-primary w-full sm:w-auto"
-                >
-                  Verify credential
-                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                  <span className="sr-only">(opens in a new tab)</span>
-                </a>
-                <p className="font-mono text-[10px] leading-relaxed tracking-[0.04em] text-muted">
-                  Opens the official badge on Credly.
+              {certificate.credentialId ? (
+                <p className="mt-4 font-mono text-[11px] text-muted">
+                  Certificate ID: {certificate.credentialId}
                 </p>
-              </div>
+              ) : null}
+
+              {(certificate.credentialUrl || certificate.certificateImageUrl) ? (
+                <div className="mt-7 flex flex-col gap-4 border-t border-border pt-6 sm:flex-row sm:items-center sm:justify-between">
+                  {certificate.credentialUrl ? (
+                    <a
+                      href={certificate.credentialUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="btn-primary w-full sm:w-auto"
+                    >
+                      Verify credential
+                      <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                      <span className="sr-only">(opens in a new tab)</span>
+                    </a>
+                  ) : certificate.certificateImageUrl ? (
+                    <a
+                      href={withBase(certificate.certificateImageUrl)}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="btn-primary w-full sm:w-auto"
+                    >
+                      Open full certificate
+                      <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                    </a>
+                  ) : null}
+                  <p className="font-mono text-[10px] leading-relaxed tracking-[0.04em] text-muted">
+                    {certificate.credentialUrl
+                      ? 'Opens the official badge on Credly.'
+                      : 'Opens the full certificate image in a new tab.'}
+                  </p>
+                </div>
+              ) : null}
             </div>
           </motion.div>
         </motion.div>

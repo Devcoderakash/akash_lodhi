@@ -2,6 +2,7 @@ import { useCallback, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
 import { EASE } from '../config/motion.config';
+import { withBase } from '../lib/base';
 import {
   CERTIFICATION_CATEGORIES,
   PORTFOLIO_CONTENT,
@@ -15,6 +16,7 @@ import { Reveal, SectionHeader } from './SectionPrimitives';
 type FilterValue = 'All' | CertificationCategory;
 
 const CERTIFICATIONS = PORTFOLIO_CONTENT.certifications;
+const CERTIFICATES = PORTFOLIO_CONTENT.certificates;
 
 const FILTER_OPTIONS: FilterValue[] = ['All', ...CERTIFICATION_CATEGORIES];
 
@@ -205,6 +207,56 @@ export function CredentialsSection() {
             />
           ))}
         </motion.div>
+
+        <Reveal delay={0.05} className="mt-16">
+          <div className="flex flex-col gap-2 border-t border-foreground pt-5 sm:flex-row sm:items-baseline sm:justify-between">
+            <div>
+              <p className="label">Certificates</p>
+              <h3 className="mt-2 text-[clamp(1.35rem,2.4vw,1.85rem)] font-medium leading-tight tracking-[-0.03em]">
+                Hackathons, academies &amp; recognitions.
+              </h3>
+            </div>
+            <p className="label">{CERTIFICATES.length} certificates</p>
+          </div>
+
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {CERTIFICATES.map((cert) => (
+              <button
+                key={cert.id}
+                type="button"
+                onClick={() => setSelectedCertificate(cert)}
+                aria-haspopup="dialog"
+                aria-label={`${cert.title} — ${cert.issuer}. Open certificate preview.`}
+                className="credential-card group flex h-full flex-col overflow-hidden rounded-[20px] border border-border bg-background text-left"
+              >
+                {cert.certificateImageUrl ? (
+                  <span className="block aspect-[4/3] w-full overflow-hidden border-b border-border bg-muted-surface">
+                    <img
+                      src={withBase(cert.certificateImageUrl)}
+                      alt={`${cert.title} certificate`}
+                      loading="lazy"
+                      decoding="async"
+                      className="h-full w-full object-cover object-top transition-transform duration-500 ease-expo group-hover:scale-[1.02]"
+                    />
+                  </span>
+                ) : null}
+
+                <span className="flex flex-1 flex-col p-4">
+                  <span className="label">{cert.issuer}</span>
+                  <span className="mt-1.5 line-clamp-2 block text-[15px] font-medium leading-[1.35] tracking-[-0.02em]">
+                    {cert.title}
+                  </span>
+                  <span className="mt-auto flex items-center justify-between gap-2 border-t border-border pt-3 text-[11px] text-muted mt-4">
+                    <span className="label">{cert.issuedAt}</span>
+                    <span className="font-mono text-[9.5px] uppercase tracking-[0.08em] text-muted transition-colors duration-300 group-hover:text-foreground">
+                      View ↗
+                    </span>
+                  </span>
+                </span>
+              </button>
+            ))}
+          </div>
+        </Reveal>
 
         <Reveal delay={0.05} className="mt-12">
           <div className="rounded-[20px] border border-border bg-muted-surface/50 p-6 md:p-8">

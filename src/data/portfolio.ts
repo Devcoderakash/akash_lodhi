@@ -27,11 +27,13 @@ export interface CertificationItem {
   title: string;
   description: string;
   category: CertificationCategory;
-  issuer: 'Google Cloud' | 'Google' | 'Cisco';
+  issuer: string;
   issuedAt: string;
   skills: string[];
-  credentialUrl: string;
+  credentialUrl?: string;
+  credentialId?: string;
   badgeImageUrl?: string;
+  certificateImageUrl?: string;
 }
 
 export interface SkillGroup {
@@ -372,6 +374,126 @@ export const PORTFOLIO_CONTENT = {
         'https://www.credly.com/badges/d3c4ba00-7549-4c7f-b4f7-7a436d24c5c2',
       badgeImageUrl:
         'https://images.credly.com/images/7623fefd-ebbd-4d8f-a053-f41dca852d9e/image.png',
+    },
+  ] as CertificationItem[],
+  certificates: [
+    {
+      id: 'cert-nit-nagpur',
+      title: 'Rising India Hackathon 1.0 — 2nd Runner-Up',
+      description:
+        'Secured 2nd Runner-Up representing Team TECH BHARAT at the national-level Rising India Hackathon organized by Nagpur Institute of Technology.',
+      category: 'Tools',
+      issuer: 'Nagpur Institute of Technology, Nagpur',
+      issuedAt: '21–22 Apr 2026',
+      skills: ['Hackathon', 'Team Leadership', 'Full-Stack Engineering', 'Problem Solving'],
+      certificateImageUrl: '/certificates/nit-nagpur-rising-india-hackathon.jpg',
+    },
+    {
+      id: 'cert-india-ai-buildathon',
+      title: 'India AI Impact Buildathon',
+      description:
+        'Participated alongside 40,000+ participants across India in the nationwide AI innovation challenge at India AI Impact Summit 2026.',
+      category: 'AI',
+      issuer: 'HCL GUVI · India AI Impact Summit 2026',
+      issuedAt: '16 Feb 2026',
+      skills: ['Artificial Intelligence', 'AI Innovation', 'Problem Solving'],
+      certificateImageUrl: '/certificates/india-ai-impact-buildathon.jpg',
+    },
+    {
+      id: 'cert-mmgeis-esri',
+      title: 'MMGEIS — Stage 1 Completion (Geospatial Technologies)',
+      description:
+        'Completed Stage 1 of the Master Mentors Geo-Enabling Indian Scholars (MMGEIS) program and advanced to Stage 2.',
+      category: 'Tools',
+      issuer: 'Centre for Knowledge Sovereignty & Esri India',
+      issuedAt: '16 Dec 2026',
+      skills: ['GIS', 'Geospatial Technologies', 'Spatial Analysis'],
+      certificateImageUrl: '/certificates/mmgeis-esri-stage-1.jpg',
+    },
+    {
+      id: 'cert-mycaptain',
+      title: 'MyCaptain Campus Ambassador Program (Marketing)',
+      description:
+        'Awarded Certificate of Recognition for completing ambassadorship in Marketing under MyCaptain’s Campus Ambassador Program.',
+      category: 'Tools',
+      issuer: 'MyCaptain (By Imarticus Learning)',
+      issuedAt: '29 Apr 2026',
+      skills: ['Marketing', 'Community Growth', 'Campus Leadership'],
+      certificateImageUrl: '/certificates/mycaptain-campus-ambassador.jpg',
+    },
+    {
+      id: 'cert-cisco-python-1',
+      title: 'Python Essentials 1',
+      description:
+        'Completed Python Essentials 1 offered by Sagar Group of Institutions-SISTec through the Cisco Networking Academy & Python Institute program.',
+      category: 'Programming',
+      issuer: 'Cisco Networking Academy · Python Institute',
+      issuedAt: '15 Oct 2026',
+      skills: ['Python', 'Algorithmic Thinking', 'Procedural Programming'],
+      credentialId: '9feffdba-eed2-4961-aef8-ccf047382525',
+      credentialUrl: 'https://www.credly.com/badges/ffc5968e-3eb3-4d7b-912e-36806d915de5',
+      certificateImageUrl: '/certificates/cisco-python-essentials-1.jpg',
+    },
+    {
+      id: 'cert-cisco-modern-ai',
+      title: 'Introduction to Modern AI',
+      description:
+        'Completed Introduction to Modern AI offered by Sagar Group of Institutions-SISTec through the Cisco Networking Academy program.',
+      category: 'AI',
+      issuer: 'Cisco Networking Academy',
+      issuedAt: '27 Dec 2025',
+      skills: ['Modern AI', 'Machine Learning', 'Computer Vision', 'Chatbots'],
+      credentialId: '7e7bba55-817e-4d29-a284-f881abec94a0',
+      credentialUrl: 'https://www.credly.com/badges/b8b4254c-7e04-4587-b25f-22b917622ee5',
+      certificateImageUrl: '/certificates/cisco-intro-modern-ai.jpg',
+    },
+    {
+      id: 'cert-cisco-apply-ai',
+      title: 'Apply AI: Analyze Customer Reviews',
+      description:
+        'Completed Apply AI: Analyze Customer Reviews offered by Sagar Group of Institutions-SISTec through the Cisco Networking Academy program.',
+      category: 'AI',
+      issuer: 'Cisco Networking Academy',
+      issuedAt: '27 Dec 2025',
+      skills: ['Applied AI', 'Sentiment Analysis', 'LLM Prompting'],
+      credentialId: '46d8b594-639a-454d-8a28-e07537ecb6de',
+      certificateImageUrl: '/certificates/cisco-apply-ai-reviews.jpg',
+    },
+    {
+      id: 'cert-cisco-packet-tracer',
+      title: 'Getting Started with Cisco Packet Tracer',
+      description:
+        'Completed Getting Started with Cisco Packet Tracer offered by Networking Academy through the Cisco Networking Academy program.',
+      category: 'Cloud',
+      issuer: 'Cisco Networking Academy',
+      issuedAt: '14 Dec 2026',
+      skills: ['Cisco Packet Tracer', 'Networking', 'Network Simulation'],
+      credentialId: '715319dc-8adb-4016-bbed-e98ee191fbaa',
+      certificateImageUrl: '/certificates/cisco-packet-tracer.jpg',
+    },
+    {
+      id: 'cert-cisco-c-2',
+      title: 'C Essentials 2',
+      description:
+        'Completed C Essentials 2 offered by Sagar Group of Institutions-SISTec through the Cisco Networking Academy & C++ Institute program.',
+      category: 'Programming',
+      issuer: 'Cisco Networking Academy · C++ Institute',
+      issuedAt: '31 Dec 2025',
+      skills: ['C Programming', 'Pointers', 'Memory Management', 'Structures'],
+      credentialUrl: 'https://www.credly.com/badges/123104ca-d2a4-410a-b8ad-6d0a779de6a3',
+      certificateImageUrl: '/certificates/cisco-c-essentials-2.jpg',
+    },
+    {
+      id: 'cert-cisco-c-1',
+      title: 'C Essentials 1',
+      description:
+        'Completed C Essentials 1 offered by Sagar Group of Institutions-SISTec through the Cisco Networking Academy & C++ Institute program.',
+      category: 'Programming',
+      issuer: 'Cisco Networking Academy · C++ Institute',
+      issuedAt: '14 Dec 2025',
+      skills: ['C Programming', 'Arrays', 'Functions', 'Memory Allocation'],
+      credentialUrl: 'https://www.credly.com/badges/a003a339-588a-44cc-9e70-d315909885bf',
+      certificateImageUrl: '/certificates/cisco-c-essentials-1.jpg',
     },
   ] as CertificationItem[],
   credlyProfileUrl: 'https://www.credly.com/users/akash-lodhi.cef8c9ec',
