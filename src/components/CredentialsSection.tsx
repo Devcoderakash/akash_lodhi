@@ -1,6 +1,6 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react';
 import { EASE } from '../config/motion.config';
 import { withBase } from '../lib/base';
 import {
@@ -118,9 +118,20 @@ function CertificationCard({
 export function CredentialsSection() {
   const [activeFilter, setActiveFilter] = useState<FilterValue>('All');
   const [selectedCertificate, setSelectedCertificate] = useState<CertificationItem | null>(null);
+  const certRailRef = useRef<HTMLDivElement>(null);
   const reduceMotion = useReducedMotion();
 
   const closeModal = useCallback(() => setSelectedCertificate(null), []);
+
+  const scrollCerts = (direction: -1 | 1) => {
+    const rail = certRailRef.current;
+    if (!rail) return;
+    const step = Math.max(280, Math.round(rail.clientWidth * 0.78));
+    rail.scrollBy({
+      left: direction * step,
+      behavior: reduceMotion ? 'auto' : 'smooth',
+    });
+  };
 
   const visibleCertifications =
     activeFilter === 'All'
@@ -209,17 +220,38 @@ export function CredentialsSection() {
         </motion.div>
 
         <Reveal delay={0.05} className="mt-16">
-          <div className="flex flex-col gap-2 border-t border-foreground pt-5 sm:flex-row sm:items-baseline sm:justify-between">
+          <div className="flex flex-col gap-4 border-t border-foreground pt-5 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <p className="label">Certificates</p>
+              <p className="label">Certificates · {CERTIFICATES.length}</p>
               <h3 className="mt-2 text-[clamp(1.35rem,2.4vw,1.85rem)] font-medium leading-tight tracking-[-0.03em]">
                 Hackathons, academies &amp; recognitions.
               </h3>
             </div>
-            <p className="label">{CERTIFICATES.length} certificates</p>
+
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => scrollCerts(-1)}
+                aria-label="Scroll certificates left"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-border bg-background text-muted transition-colors duration-300 hover:border-foreground hover:text-foreground"
+              >
+                <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                onClick={() => scrollCerts(1)}
+                aria-label="Scroll certificates right"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-border bg-background text-muted transition-colors duration-300 hover:border-foreground hover:text-foreground"
+              >
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </button>
+            </div>
           </div>
 
-          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div
+            ref={certRailRef}
+            className="-mx-4 mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2 [scrollbar-width:none] sm:-mx-6 sm:px-6 md:-mx-0 md:px-0 [&::-webkit-scrollbar]:hidden"
+          >
             {CERTIFICATES.map((cert) => (
               <button
                 key={cert.id}
@@ -227,22 +259,22 @@ export function CredentialsSection() {
                 onClick={() => setSelectedCertificate(cert)}
                 aria-haspopup="dialog"
                 aria-label={`${cert.title} — ${cert.issuer}. Open certificate preview.`}
-                className="credential-card group flex h-full flex-col overflow-hidden rounded-[20px] border border-border bg-background text-left"
+                className="credential-card group flex w-[285px] shrink-0 snap-start flex-col overflow-hidden rounded-[20px] border border-border bg-background text-left sm:w-[340px] lg:w-[360px]"
               >
                 {cert.certificateImageUrl ? (
-                  <span className="block aspect-[4/3] w-full overflow-hidden border-b border-border bg-muted-surface">
+                  <span className="flex aspect-[4/3] w-full items-center justify-center overflow-hidden border-b border-border bg-white p-2">
                     <img
                       src={withBase(cert.certificateImageUrl)}
                       alt={`${cert.title} certificate`}
                       loading="lazy"
                       decoding="async"
-                      className="h-full w-full object-cover object-top transition-transform duration-500 ease-expo group-hover:scale-[1.02]"
+                      className="h-full w-full object-contain transition-transform duration-500 ease-expo group-hover:scale-[1.02]"
                     />
                   </span>
                 ) : null}
 
                 <span className="flex flex-1 flex-col p-4">
-                  <span className="label">{cert.issuer}</span>
+                  <span className="label truncate">{cert.issuer}</span>
                   <span className="mt-1.5 line-clamp-2 block text-[15px] font-medium leading-[1.35] tracking-[-0.02em]">
                     {cert.title}
                   </span>
