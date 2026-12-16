@@ -378,6 +378,41 @@ export const PORTFOLIO_CONTENT = {
   ] as CertificationItem[],
   certificates: [
     {
+      id: 'cert-gemini-student',
+      title: 'Gemini Certified Student (University)',
+      description:
+        'Awarded by Google for Education for demonstrating the knowledge, skills, and core competencies needed to use Google AI.',
+      category: 'AI',
+      issuer: 'Google for Education',
+      issuedAt: '16 Nov 2025 · Valid till Nov 2028',
+      skills: ['Google AI', 'Gemini', 'Generative AI', 'AI Literacy'],
+      certificateImageUrl: '/certificates/google-gemini-certified-student.jpg',
+    },
+    {
+      id: 'cert-gdg-techsprint',
+      title: 'TechSprint Hackathon 2025',
+      description:
+        'Recognized by Google Developer Group On Campus OIST for participation and application of Google Technology in TechSprint Hackathon 2025.',
+      category: 'Tools',
+      issuer: 'Google Developer Group On Campus OIST',
+      issuedAt: '2025',
+      skills: ['Google Technology', 'Hackathon', 'Rapid Prototyping'],
+      certificateImageUrl: '/certificates/gdg-techsprint-2025.jpg',
+    },
+    {
+      id: 'cert-saksham-mobile-dev',
+      title: 'Mobile Application Development (VAC)',
+      description:
+        'Completed the 1-Week Value Addition Course in Mobile Application Development covering mobile app design and engineering fundamentals.',
+      category: 'Programming',
+      issuer: 'Saksham Digital Technology',
+      issuedAt: '12–16 Jan 2026',
+      skills: ['Mobile Application Development', 'UI Workflows', 'App Engineering'],
+      credentialId: 'SDT01311',
+      credentialUrl: 'https://sakshamdigitaltechnology.com/certificate',
+      certificateImageUrl: '/certificates/saksham-mobile-dev.jpg',
+    },
+    {
       id: 'cert-nit-nagpur',
       title: 'Rising India Hackathon 1.0 — 2nd Runner-Up',
       description:

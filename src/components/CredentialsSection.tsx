@@ -1,6 +1,6 @@
-import { useCallback, useRef, useState } from 'react';
+import { useCallback, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
-import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, Pause, Play } from 'lucide-react';
 import { EASE } from '../config/motion.config';
 import { withBase } from '../lib/base';
 import {
@@ -118,20 +118,10 @@ function CertificationCard({
 export function CredentialsSection() {
   const [activeFilter, setActiveFilter] = useState<FilterValue>('All');
   const [selectedCertificate, setSelectedCertificate] = useState<CertificationItem | null>(null);
-  const certRailRef = useRef<HTMLDivElement>(null);
+  const [certPaused, setCertPaused] = useState(false);
   const reduceMotion = useReducedMotion();
 
   const closeModal = useCallback(() => setSelectedCertificate(null), []);
-
-  const scrollCerts = (direction: -1 | 1) => {
-    const rail = certRailRef.current;
-    if (!rail) return;
-    const step = Math.max(280, Math.round(rail.clientWidth * 0.78));
-    rail.scrollBy({
-      left: direction * step,
-      behavior: reduceMotion ? 'auto' : 'smooth',
-    });
-  };
 
   const visibleCertifications =
     activeFilter === 'All'
@@ -226,67 +216,86 @@ export function CredentialsSection() {
               <h3 className="mt-2 text-[clamp(1.35rem,2.4vw,1.85rem)] font-medium leading-tight tracking-[-0.03em]">
                 Hackathons, academies &amp; recognitions.
               </h3>
+              <p className="mt-1.5 text-[13px] text-muted">
+                Auto-scrolling gallery — hover to pause, click any certificate to inspect.
+              </p>
             </div>
 
-            <div className="flex items-center gap-2">
-              <button
-                type="button"
-                onClick={() => scrollCerts(-1)}
-                aria-label="Scroll certificates left"
-                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-border bg-background text-muted transition-colors duration-300 hover:border-foreground hover:text-foreground"
-              >
-                <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-              </button>
-              <button
-                type="button"
-                onClick={() => scrollCerts(1)}
-                aria-label="Scroll certificates right"
-                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-border bg-background text-muted transition-colors duration-300 hover:border-foreground hover:text-foreground"
-              >
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </button>
-            </div>
+            <button
+              type="button"
+              onClick={() => setCertPaused((paused) => !paused)}
+              aria-pressed={certPaused}
+              aria-label={certPaused ? 'Resume certificate auto-scroll' : 'Pause certificate auto-scroll'}
+              className="inline-flex min-h-10 w-fit items-center gap-2 rounded-full border border-border bg-background px-3.5 py-2 font-mono text-[10px] uppercase tracking-[0.06em] text-muted transition-colors duration-300 hover:border-foreground hover:text-foreground"
+            >
+              {certPaused ? (
+                <>
+                  <Play className="h-3.5 w-3.5" aria-hidden="true" />
+                  Resume
+                </>
+              ) : (
+                <>
+                  <Pause className="h-3.5 w-3.5" aria-hidden="true" />
+                  Pause
+                </>
+              )}
+            </button>
           </div>
 
           <div
-            ref={certRailRef}
-            className="-mx-4 mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2 [scrollbar-width:none] sm:-mx-6 sm:px-6 md:-mx-0 md:px-0 [&::-webkit-scrollbar]:hidden"
+            data-paused={certPaused || reduceMotion ? 'true' : 'false'}
+            className="cert-marquee -mx-4 mt-8 overflow-x-auto [mask-image:linear-gradient(to_right,transparent,black_4%,black_96%,transparent)] [scrollbar-width:none] sm:-mx-6 md:mx-0 md:overflow-hidden [&::-webkit-scrollbar]:hidden"
           >
-            {CERTIFICATES.map((cert) => (
-              <button
-                key={cert.id}
-                type="button"
-                onClick={() => setSelectedCertificate(cert)}
-                aria-haspopup="dialog"
-                aria-label={`${cert.title} — ${cert.issuer}. Open certificate preview.`}
-                className="credential-card group flex w-[285px] shrink-0 snap-start flex-col overflow-hidden rounded-[20px] border border-border bg-background text-left sm:w-[340px] lg:w-[360px]"
-              >
-                {cert.certificateImageUrl ? (
-                  <span className="flex aspect-[4/3] w-full items-center justify-center overflow-hidden border-b border-border bg-white p-2">
-                    <img
-                      src={withBase(cert.certificateImageUrl)}
-                      alt={`${cert.title} certificate`}
-                      loading="lazy"
-                      decoding="async"
-                      className="h-full w-full object-contain transition-transform duration-500 ease-expo group-hover:scale-[1.02]"
-                    />
-                  </span>
-                ) : null}
+            <div className="cert-marquee-track gap-4 px-4 py-2 sm:px-6 md:px-0">
+              {[...CERTIFICATES, ...CERTIFICATES].map((cert, index) => {
+                const isDuplicate = index >= CERTIFICATES.length;
+                const displayNumber = String((index % CERTIFICATES.length) + 1).padStart(2, '0');
+                return (
+                  <button
+                    key={`${cert.id}-${index}`}
+                    type="button"
+                    tabIndex={isDuplicate ? -1 : undefined}
+                    aria-hidden={isDuplicate ? true : undefined}
+                    onClick={() => setSelectedCertificate(cert)}
+                    aria-haspopup="dialog"
+                    aria-label={
+                      isDuplicate
+                        ? undefined
+                        : `${cert.title} — ${cert.issuer}. Open certificate preview.`
+                    }
+                    className="credential-card group flex w-[280px] shrink-0 flex-col overflow-hidden rounded-[20px] border border-border bg-background text-left transition-transform duration-300 hover:-translate-y-1 hover:border-foreground sm:w-[330px] lg:w-[350px]"
+                  >
+                    {cert.certificateImageUrl ? (
+                      <span className="relative flex aspect-[16/11] w-full items-center justify-center overflow-hidden border-b border-border bg-white p-2.5">
+                        <img
+                          src={withBase(cert.certificateImageUrl)}
+                          alt={isDuplicate ? '' : `${cert.title} certificate`}
+                          loading="lazy"
+                          decoding="async"
+                          className="h-full w-full object-contain transition-transform duration-500 ease-expo group-hover:scale-[1.03]"
+                        />
+                        <span className="absolute right-2.5 top-2.5 rounded-full border border-border bg-background/90 px-2 py-0.5 font-mono text-[9px] tracking-[0.06em] text-muted backdrop-blur-xs">
+                          {displayNumber}
+                        </span>
+                      </span>
+                    ) : null}
 
-                <span className="flex flex-1 flex-col p-4">
-                  <span className="label truncate">{cert.issuer}</span>
-                  <span className="mt-1.5 line-clamp-2 block text-[15px] font-medium leading-[1.35] tracking-[-0.02em]">
-                    {cert.title}
-                  </span>
-                  <span className="mt-auto flex items-center justify-between gap-2 border-t border-border pt-3 text-[11px] text-muted mt-4">
-                    <span className="label">{cert.issuedAt}</span>
-                    <span className="font-mono text-[9.5px] uppercase tracking-[0.08em] text-muted transition-colors duration-300 group-hover:text-foreground">
-                      View ↗
+                    <span className="flex flex-1 flex-col p-4">
+                      <span className="label truncate">{cert.issuer}</span>
+                      <span className="mt-1.5 line-clamp-2 block text-[15px] font-medium leading-[1.35] tracking-[-0.02em]">
+                        {cert.title}
+                      </span>
+                      <span className="mt-auto flex items-center justify-between gap-2 border-t border-border pt-3 text-[11px] text-muted mt-4">
+                        <span className="label truncate">{cert.issuedAt}</span>
+                        <span className="shrink-0 font-mono text-[9.5px] uppercase tracking-[0.08em] text-muted transition-colors duration-300 group-hover:text-foreground">
+                          Inspect ↗
+                        </span>
+                      </span>
                     </span>
-                  </span>
-                </span>
-              </button>
-            ))}
+                  </button>
+                );
+              })}
+            </div>
           </div>
         </Reveal>
 

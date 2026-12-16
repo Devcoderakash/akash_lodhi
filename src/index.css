@@ -582,6 +582,28 @@
   animation-duration: 8s;
 }
 
+.cert-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: certMarquee 56s linear infinite;
+  will-change: transform;
+}
+
+.cert-marquee:hover .cert-marquee-track,
+.cert-marquee:focus-within .cert-marquee-track,
+.cert-marquee[data-paused='true'] .cert-marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes certMarquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
 .mochi-zzz {
   opacity: 0;
   animation: mochiZzz 3s ease-in-out infinite;
@@ -674,6 +696,7 @@
   .mochi-cat-ear-right,
   .mochi-cat-blink,
   .mochi-cat-paw-wave,
+  .cert-marquee-track,
   .mochi-zzz {
     animation: none;
   }
