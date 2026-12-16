@@ -125,58 +125,77 @@ export function CredentialsSection() {
   const [selectedCertificate, setSelectedCertificate] = useState<CertificationItem | null>(null);
   const [certPaused, setCertPaused] = useState(false);
   const [certHovering, setCertHovering] = useState(false);
-  const certRailRef = useRef<HTMLDivElement>(null);
-  const manualScrollUntilRef = useRef(0);
+  const [activeCertIndex, setActiveCertIndex] = useState(0);
+  const trackRef = useRef<HTMLDivElement>(null);
+  const offsetRef = useRef(0);
+  const stepNudgeRef = useRef(0);
+  const dragStartXRef = useRef<number | null>(null);
+  const dragMovedRef = useRef(false);
   const reduceMotion = useReducedMotion();
 
   const closeModal = useCallback(() => setSelectedCertificate(null), []);
 
   useEffect(() => {
-    if (certPaused || certHovering || reduceMotion || selectedCertificate) return;
+    if (reduceMotion) return;
 
     let rafId = 0;
     let lastTime = performance.now();
+    let lastUiTick = 0;
 
-    const step = (now: number) => {
+    const tick = (now: number) => {
       const dt = Math.min(0.05, (now - lastTime) / 1000);
       lastTime = now;
 
-      const rail = certRailRef.current;
-      if (rail && now > manualScrollUntilRef.current) {
-        const half = rail.scrollWidth / 2;
+      const track = trackRef.current;
+      if (track) {
+        const half = track.scrollWidth / 2;
         if (half > 0) {
-          rail.scrollLeft += 42 * dt;
-          if (rail.scrollLeft >= half) {
-            rail.scrollLeft -= half;
+          // Continuous smooth glide when active
+          if (!certPaused && !certHovering && !selectedCertificate && dragStartXRef.current === null) {
+            offsetRef.current += 48 * dt;
+          }
+
+          // Smoothly ease any Prev/Next button nudge
+          if (Math.abs(stepNudgeRef.current) > 0.25) {
+            const delta = stepNudgeRef.current * Math.min(1, dt * 10);
+            offsetRef.current += delta;
+            stepNudgeRef.current -= delta;
+          } else if (stepNudgeRef.current !== 0) {
+            offsetRef.current += stepNudgeRef.current;
+            stepNudgeRef.current = 0;
+          }
+
+          // Seamless modulo wrap in both directions
+          offsetRef.current = ((offsetRef.current % half) + half) % half;
+          track.style.transform = `translate3d(-${offsetRef.current.toFixed(2)}px, 0, 0)`;
+
+          if (now - lastUiTick > 180) {
+            lastUiTick = now;
+            const cardWidth = half / CERTIFICATES.length;
+            const idx = Math.floor((offsetRef.current + cardWidth * 0.35) / cardWidth) % CERTIFICATES.length;
+            setActiveCertIndex(idx);
           }
         }
       }
 
-      rafId = window.requestAnimationFrame(step);
+      rafId = window.requestAnimationFrame(tick);
     };
 
-    rafId = window.requestAnimationFrame(step);
+    rafId = window.requestAnimationFrame(tick);
     return () => window.cancelAnimationFrame(rafId);
   }, [certPaused, certHovering, reduceMotion, selectedCertificate]);
 
   const stepCerts = (direction: -1 | 1) => {
-    const rail = certRailRef.current;
-    if (!rail) return;
-
-    manualScrollUntilRef.current = performance.now() + 900;
-    const half = rail.scrollWidth / 2;
     const cardStep = window.innerWidth < 640 ? 296 : 366;
-
-    if (direction === -1 && rail.scrollLeft < cardStep && half > 0) {
-      rail.scrollLeft += half;
-    } else if (direction === 1 && rail.scrollLeft >= half && half > 0) {
-      rail.scrollLeft -= half;
+    if (reduceMotion && trackRef.current) {
+      const half = trackRef.current.scrollWidth / 2;
+      if (half > 0) {
+        offsetRef.current = (((offsetRef.current + direction * cardStep) % half) + half) % half;
+        trackRef.current.style.transform = `translate3d(-${offsetRef.current.toFixed(2)}px, 0, 0)`;
+      }
+      return;
     }
-
-    rail.scrollBy({
-      left: direction * cardStep,
-      behavior: reduceMotion ? 'auto' : 'smooth',
-    });
+    stepNudgeRef.current += direction * cardStep;
   };
 
   const visibleCertifications =
@@ -317,16 +336,34 @@ export function CredentialsSection() {
           </div>
 
           <div
-            ref={certRailRef}
             onMouseEnter={() => setCertHovering(true)}
-            onMouseLeave={() => setCertHovering(false)}
+            onMouseLeave={() => {
+              setCertHovering(false);
+              dragStartXRef.current = null;
+            }}
             onFocus={() => setCertHovering(true)}
             onBlur={() => setCertHovering(false)}
-            onTouchStart={() => setCertHovering(true)}
-            onTouchEnd={() => setCertHovering(false)}
-            className="-mx-4 mt-8 overflow-x-auto [mask-image:linear-gradient(to_right,transparent,black_4%,black_96%,transparent)] [scrollbar-width:none] sm:-mx-6 md:mx-0 [&::-webkit-scrollbar]:hidden"
+            onPointerDown={(e) => {
+              dragStartXRef.current = e.clientX;
+              dragMovedRef.current = false;
+            }}
+            onPointerMove={(e) => {
+              if (dragStartXRef.current === null || !trackRef.current) return;
+              const dx = e.clientX - dragStartXRef.current;
+              if (Math.abs(dx) > 4) dragMovedRef.current = true;
+              dragStartXRef.current = e.clientX;
+              const half = trackRef.current.scrollWidth / 2;
+              if (half > 0) {
+                offsetRef.current = (((offsetRef.current - dx) % half) + half) % half;
+                trackRef.current.style.transform = `translate3d(-${offsetRef.current.toFixed(2)}px, 0, 0)`;
+              }
+            }}
+            onPointerUp={() => {
+              dragStartXRef.current = null;
+            }}
+            className="relative -mx-4 mt-8 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_4%,black_96%,transparent)] sm:-mx-6 md:mx-0"
           >
-            <div className="flex w-max gap-4 px-4 py-2 sm:px-6 md:px-0">
+            <div ref={trackRef} className="flex w-max gap-4 px-4 py-2 will-change-transform sm:px-6 md:px-0">
               {[...CERTIFICATES, ...CERTIFICATES].map((cert, index) => {
                 const isDuplicate = index >= CERTIFICATES.length;
                 const displayNumber = String((index % CERTIFICATES.length) + 1).padStart(2, '0');
@@ -336,7 +373,10 @@ export function CredentialsSection() {
                     type="button"
                     tabIndex={isDuplicate ? -1 : undefined}
                     aria-hidden={isDuplicate ? true : undefined}
-                    onClick={() => setSelectedCertificate(cert)}
+                    onClick={() => {
+                      if (dragMovedRef.current) return;
+                      setSelectedCertificate(cert);
+                    }}
                     aria-haspopup="dialog"
                     aria-label={
                       isDuplicate
@@ -376,6 +416,18 @@ export function CredentialsSection() {
                 );
               })}
             </div>
+          </div>
+
+          <div className="mt-4 flex items-center gap-3">
+            <div className="h-[2px] flex-1 overflow-hidden rounded-full bg-border">
+              <div
+                className="h-full bg-foreground transition-[width] duration-200"
+                style={{ width: `${((activeCertIndex + 1) / CERTIFICATES.length) * 100}%` }}
+              />
+            </div>
+            <span className="font-mono text-[10px] tracking-[0.08em] text-muted">
+              {String(activeCertIndex + 1).padStart(2, '0')} / {String(CERTIFICATES.length).padStart(2, '0')}
+            </span>
           </div>
         </Reveal>
 
