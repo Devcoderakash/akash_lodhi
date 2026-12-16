@@ -1,6 +1,6 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
-import { ArrowUpRight, Pause, Play } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ArrowUpRight, Pause, Play } from 'lucide-react';
 import { EASE } from '../config/motion.config';
 import { withBase } from '../lib/base';
 import {
@@ -119,9 +119,60 @@ export function CredentialsSection() {
   const [activeFilter, setActiveFilter] = useState<FilterValue>('All');
   const [selectedCertificate, setSelectedCertificate] = useState<CertificationItem | null>(null);
   const [certPaused, setCertPaused] = useState(false);
+  const [certHovering, setCertHovering] = useState(false);
+  const certRailRef = useRef<HTMLDivElement>(null);
+  const manualScrollUntilRef = useRef(0);
   const reduceMotion = useReducedMotion();
 
   const closeModal = useCallback(() => setSelectedCertificate(null), []);
+
+  useEffect(() => {
+    if (certPaused || certHovering || reduceMotion || selectedCertificate) return;
+
+    let rafId = 0;
+    let lastTime = performance.now();
+
+    const step = (now: number) => {
+      const dt = Math.min(0.05, (now - lastTime) / 1000);
+      lastTime = now;
+
+      const rail = certRailRef.current;
+      if (rail && now > manualScrollUntilRef.current) {
+        const half = rail.scrollWidth / 2;
+        if (half > 0) {
+          rail.scrollLeft += 42 * dt;
+          if (rail.scrollLeft >= half) {
+            rail.scrollLeft -= half;
+          }
+        }
+      }
+
+      rafId = window.requestAnimationFrame(step);
+    };
+
+    rafId = window.requestAnimationFrame(step);
+    return () => window.cancelAnimationFrame(rafId);
+  }, [certPaused, certHovering, reduceMotion, selectedCertificate]);
+
+  const stepCerts = (direction: -1 | 1) => {
+    const rail = certRailRef.current;
+    if (!rail) return;
+
+    manualScrollUntilRef.current = performance.now() + 900;
+    const half = rail.scrollWidth / 2;
+    const cardStep = window.innerWidth < 640 ? 296 : 366;
+
+    if (direction === -1 && rail.scrollLeft < cardStep && half > 0) {
+      rail.scrollLeft += half;
+    } else if (direction === 1 && rail.scrollLeft >= half && half > 0) {
+      rail.scrollLeft -= half;
+    }
+
+    rail.scrollBy({
+      left: direction * cardStep,
+      behavior: reduceMotion ? 'auto' : 'smooth',
+    });
+  };
 
   const visibleCertifications =
     activeFilter === 'All'
@@ -221,32 +272,56 @@ export function CredentialsSection() {
               </p>
             </div>
 
-            <button
-              type="button"
-              onClick={() => setCertPaused((paused) => !paused)}
-              aria-pressed={certPaused}
-              aria-label={certPaused ? 'Resume certificate auto-scroll' : 'Pause certificate auto-scroll'}
-              className="inline-flex min-h-10 w-fit items-center gap-2 rounded-full border border-border bg-background px-3.5 py-2 font-mono text-[10px] uppercase tracking-[0.06em] text-muted transition-colors duration-300 hover:border-foreground hover:text-foreground"
-            >
-              {certPaused ? (
-                <>
-                  <Play className="h-3.5 w-3.5" aria-hidden="true" />
-                  Resume
-                </>
-              ) : (
-                <>
-                  <Pause className="h-3.5 w-3.5" aria-hidden="true" />
-                  Pause
-                </>
-              )}
-            </button>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => stepCerts(-1)}
+                aria-label="Previous certificate"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-border bg-background text-muted transition-colors duration-300 hover:border-foreground hover:text-foreground"
+              >
+                <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                onClick={() => stepCerts(1)}
+                aria-label="Next certificate"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-border bg-background text-muted transition-colors duration-300 hover:border-foreground hover:text-foreground"
+              >
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                onClick={() => setCertPaused((paused) => !paused)}
+                aria-pressed={certPaused}
+                aria-label={certPaused ? 'Resume certificate auto-scroll' : 'Pause certificate auto-scroll'}
+                className="inline-flex min-h-10 w-fit items-center gap-2 rounded-full border border-border bg-background px-3.5 py-2 font-mono text-[10px] uppercase tracking-[0.06em] text-muted transition-colors duration-300 hover:border-foreground hover:text-foreground"
+              >
+                {certPaused ? (
+                  <>
+                    <Play className="h-3.5 w-3.5" aria-hidden="true" />
+                    Resume
+                  </>
+                ) : (
+                  <>
+                    <Pause className="h-3.5 w-3.5" aria-hidden="true" />
+                    Pause
+                  </>
+                )}
+              </button>
+            </div>
           </div>
 
           <div
-            data-paused={certPaused || reduceMotion ? 'true' : 'false'}
-            className="cert-marquee -mx-4 mt-8 overflow-x-auto [mask-image:linear-gradient(to_right,transparent,black_4%,black_96%,transparent)] [scrollbar-width:none] sm:-mx-6 md:mx-0 md:overflow-hidden [&::-webkit-scrollbar]:hidden"
+            ref={certRailRef}
+            onMouseEnter={() => setCertHovering(true)}
+            onMouseLeave={() => setCertHovering(false)}
+            onFocus={() => setCertHovering(true)}
+            onBlur={() => setCertHovering(false)}
+            onTouchStart={() => setCertHovering(true)}
+            onTouchEnd={() => setCertHovering(false)}
+            className="-mx-4 mt-8 overflow-x-auto [mask-image:linear-gradient(to_right,transparent,black_4%,black_96%,transparent)] [scrollbar-width:none] sm:-mx-6 md:mx-0 [&::-webkit-scrollbar]:hidden"
           >
-            <div className="cert-marquee-track gap-4 px-4 py-2 sm:px-6 md:px-0">
+            <div className="flex w-max gap-4 px-4 py-2 sm:px-6 md:px-0">
               {[...CERTIFICATES, ...CERTIFICATES].map((cert, index) => {
                 const isDuplicate = index >= CERTIFICATES.length;
                 const displayNumber = String((index % CERTIFICATES.length) + 1).padStart(2, '0');
